@@ -1,0 +1,28 @@
+# Builds and tests the Astro rebuild. It never deploys: the live site is
+# still published by gh-pages.yml (Hugo) until the switch-over.
+name: astro
+
+on:
+  pull_request:
+  push:
+    branches:
+    - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 24
+        cache: npm
+
+    - run: npm ci
+
+    - name: Build and run migration tests
+      run: npm run check
