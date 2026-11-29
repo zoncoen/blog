@@ -6,7 +6,7 @@ on:
   pull_request:
   push:
     branches:
-    - main
+      - main
 
 permissions:
   contents: read
@@ -15,14 +15,14 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
 
-    - uses: actions/setup-node@v5
-      with:
-        node-version: 24
-        cache: npm
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
 
-    - run: npm ci
+      - run: npm ci
 
-    - name: Build and run migration tests
-      run: npm run check
+      - name: Build and run migration tests
+        run: npm run check

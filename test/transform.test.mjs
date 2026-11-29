@@ -5,7 +5,14 @@ import { readPosts } from '../scripts/legacy/hugo-source.mjs';
 import { splitSummary, transformHugoBody } from '../src/lib/legacy/transform.ts';
 
 const tweets = {
-  '1': { lang: 'ja', html: 'こんにちは <a href="https://example.com/">#tag</a>', name: '名前', user: 'someone', url: 'https://twitter.com/someone/status/1', date: 'June 11, 2014' },
+  1: {
+    lang: 'ja',
+    html: 'こんにちは <a href="https://example.com/">#tag</a>',
+    name: '名前',
+    user: 'someone',
+    url: 'https://twitter.com/someone/status/1',
+    date: 'June 11, 2014',
+  },
 };
 const ctx = {
   relref: (t) => ({ '/posts/build-windows-pc.md': '/2019/07/10/build-windows-pc/' })[t],
@@ -63,7 +70,10 @@ test('a tweet without recorded text fails the build', () => {
 });
 
 test('Octopress root_url links point at the Hugo permalink', () => {
-  assert.equal(t('[a]({{ root_url }}/blog/2013/11/12/werkzeug-wsgi-application-profiler)'), '[a](/2013/11/12/werkzeug-wsgi-application-profiler/)');
+  assert.equal(
+    t('[a]({{ root_url }}/blog/2013/11/12/werkzeug-wsgi-application-profiler)'),
+    '[a](/2013/11/12/werkzeug-wsgi-application-profiler/)',
+  );
   assert.equal(t('[b]({{ root_url }}//blog/2013/11/11/logging/)'), '[b](/2013/11/11/logging/)');
 });
 
@@ -80,7 +90,8 @@ test('Amazon ad iframes become a product card with the same ASIN and tag', () =>
 });
 
 test('Speaker Deck embeds become the player in an iframe with the deck ratio', () => {
-  const script = (attrs) => `<script async class="speakerdeck-embed" ${attrs} src="//speakerdeck.com/assets/embed.js"></script>`;
+  const script = (attrs) =>
+    `<script async class="speakerdeck-embed" ${attrs} src="//speakerdeck.com/assets/embed.js"></script>`;
   assert.equal(
     t(script('data-id="a13e" data-ratio="1.33333333333333"')),
     '<figure class="embedded-slides"><iframe src="https://speakerdeck.com/player/a13e" title="Speaker Deck のスライド" ' +
@@ -93,9 +104,14 @@ test('Speaker Deck embeds become the player in an iframe with the deck ratio', (
 
 test('every Amazon ASIN in the posts has a title', () => {
   const products = JSON.parse(readFileSync('src/data/amazon-products.json', 'utf8'));
-  const asins = readPosts().flatMap((p) => [...p.body.matchAll(/amazon-adsystem[^"]*[?&;]asins=(\w+)/g)].map((m) => m[1]));
+  const asins = readPosts().flatMap((p) =>
+    [...p.body.matchAll(/amazon-adsystem[^"]*[?&;]asins=(\w+)/g)].map((m) => m[1]),
+  );
   assert.equal(asins.length, 13);
-  assert.deepEqual(asins.filter((a) => !products[a]), []);
+  assert.deepEqual(
+    asins.filter((a) => !products[a]),
+    [],
+  );
 });
 
 test('the summary is the part before <!--more-->', () => {

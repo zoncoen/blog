@@ -1,8 +1,7 @@
 import { type Post, summaryHtml } from './posts.ts';
 import { SITE } from './site.ts';
 
-const xml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** RFC 822 date in the post's own offset, as Hugo wrote pubDate ("Thu, 19 May 2022 01:55:20 +0900"). */
 export function rfc822(date: string): string {

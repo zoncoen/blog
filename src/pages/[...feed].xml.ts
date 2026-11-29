@@ -37,12 +37,20 @@ export const getStaticPaths = (async () => {
         title: titled(label),
         // Hugo lists terms by their newest post.
         items: list
-          .map((t) => ({ title: titleCase(t.name), link: `/${key}/${t.slug}/`, date: t.posts[0].data.date, description: '' }))
+          .map((t) => ({
+            title: titleCase(t.name),
+            link: `/${key}/${t.slug}/`,
+            date: t.posts[0].data.date,
+            description: '',
+          }))
           .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
       },
     });
     for (const t of list) {
-      paths.push({ params: { feed: `${key}/${t.slug}/index` }, props: { title: titled(t.name), items: t.posts.map(postItem) } });
+      paths.push({
+        params: { feed: `${key}/${t.slug}/index` },
+        props: { title: titled(t.name), items: t.posts.map(postItem) },
+      });
     }
   }
   return paths;

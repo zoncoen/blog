@@ -17,11 +17,9 @@ export interface TransformContext {
   products: Record<string, Product>;
 }
 
-const escapeAttr = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-const attr = (params: string, name: string) =>
-  params.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? null;
+const attr = (params: string, name: string) => params.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? null;
 
 // Hugo expands shortcodes before Markdown, so they are rewritten everywhere,
 // fenced code included. `{{</* x */>}}` is Hugo's escape for printing a

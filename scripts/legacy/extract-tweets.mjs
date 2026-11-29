@@ -29,11 +29,17 @@ for (const post of readPosts()) {
       .replace(/<\/?budoux-ja>/g, '')
       // The tracking parameter X appends to every link carries no content.
       .replace(/[?&]ref_src=twsrc%5Etfw/g, '');
-    const id = inner.match(/\/status\/(\d+)/g)?.pop()?.split('/').pop();
+    const id = inner
+      .match(/\/status\/(\d+)/g)
+      ?.pop()
+      ?.split('/')
+      .pop();
     if (!id || !ids.includes(id)) continue;
     const text = inner.match(/^<p[^>]*>([\s\S]*?)<\/p>/)?.[1];
     const lang = inner.match(/^<p[^>]*\blang=["']?([\w-]+)/)?.[1] ?? null;
-    const byline = inner.match(/<\/p>&mdash;\s*([\s\S]*?)\s*\(@(\w+)\)\s*<a href=["']?([^"'\s>]+)["']?>([^<]+)<\/a>\s*$/);
+    const byline = inner.match(
+      /<\/p>&mdash;\s*([\s\S]*?)\s*\(@(\w+)\)\s*<a href=["']?([^"'\s>]+)["']?>([^<]+)<\/a>\s*$/,
+    );
     if (!text || !byline) throw new Error(`unexpected tweet markup in ${post.slug}: ${inner}`);
     tweets[id] = {
       post: post.slug,

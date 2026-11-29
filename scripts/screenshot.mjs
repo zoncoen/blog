@@ -57,7 +57,18 @@ if (!(values.base || values.dir) || !values.out) {
   process.exit(2);
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml', '.xml': 'application/xml' };
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css',
+  '.js': 'text/javascript',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.svg': 'image/svg+xml',
+  '.xml': 'application/xml',
+};
 
 let server;
 if (values.dir) {
@@ -88,11 +99,23 @@ try {
       const page = await context.newPage();
       for (const path of pages) {
         const res = await page.goto(new URL(path, values.base).href, { waitUntil: 'networkidle' });
-        const slug = path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').split('/').pop().replace(/\.html$/, '');
+        const slug =
+          path === '/'
+            ? 'home'
+            : path
+                .replace(/^\/|\/$/g, '')
+                .split('/')
+                .pop()
+                .replace(/\.html$/, '');
         const file = join(values.out, `${slug}--${name}--${scheme}.jpg`);
         const maxHeight = Number(values['max-height']);
         const clip = maxHeight
-          ? { x: 0, y: 0, width: opts.viewport.width, height: Math.min(maxHeight, await page.evaluate(() => document.documentElement.scrollHeight)) }
+          ? {
+              x: 0,
+              y: 0,
+              width: opts.viewport.width,
+              height: Math.min(maxHeight, await page.evaluate(() => document.documentElement.scrollHeight)),
+            }
           : undefined;
         await page.screenshot({ path: file, fullPage: true, clip, type: 'jpeg', quality: 70 });
         console.log(`${res?.status()} ${file}`);

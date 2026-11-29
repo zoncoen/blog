@@ -10,11 +10,9 @@ const list = terms(await getPosts(), taxonomy);
 ---
 
 <ul class="terms">
-  {
-    list.map((t) => (
-      <li>
-        <a href={`/${taxonomy}/${t.slug}/`}>{t.name}</a> ({t.posts.length})
-      </li>
-    ))
-  }
+  {list.map((t) => (
+    <li>
+      <a href={`/${taxonomy}/${t.slug}/`}>{t.name}</a> ({t.posts.length})
+    </li>
+  ))}
 </ul>

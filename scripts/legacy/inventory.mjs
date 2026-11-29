@@ -104,8 +104,7 @@ const report = posts.map((p) => {
   const fenceLangs = fences.filter((_, i) => i % 2 === 0).map((m) => m[1] || '(none)');
   const highlightLangs = [...p.body.matchAll(/\{\{<\s*highlight\s+([\w+-]+)/g)].map((m) => m[1]);
   const shortcodes = [...p.body.matchAll(/\{\{[<%]\s*([\w-]+)/g)].map((m) => m[1]);
-  const htmlTags = [...prose.matchAll(/<([a-zA-Z][a-zA-Z0-9]*)(?=[\s>/])[^>]*>/g)]
-    .map((m) => m[1].toLowerCase());
+  const htmlTags = [...prose.matchAll(/<([a-zA-Z][a-zA-Z0-9]*)(?=[\s>/])[^>]*>/g)].map((m) => m[1].toLowerCase());
   const images = [
     ...[...p.body.matchAll(/!\[([^\]]*)\]\(([^)\s]+)/g)].map((m) => ({ via: 'markdown', alt: m[1], src: m[2] })),
     ...[...prose.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/g)].map((m) => ({
@@ -118,7 +117,11 @@ const report = posts.map((p) => {
       alt: m[1].match(/\balt="([^"]*)"/)?.[1] ?? null,
       src: m[1].match(/\bsrc="([^"]*)"/)?.[1] ?? null,
     })),
-  ].map((i) => ({ ...i, local: i.src?.startsWith('/') ?? false, exists: i.src?.startsWith('/') ? staticExists(i.src) : null }));
+  ].map((i) => ({
+    ...i,
+    local: i.src?.startsWith('/') ?? false,
+    exists: i.src?.startsWith('/') ? staticExists(i.src) : null,
+  }));
   // Hrefs may hold a template with spaces: ({{ root_url }}/blog/...) or ({{< relref "..." >}}).
   const links = [...prose.matchAll(/(?<!!)\[([^\]]*)\]\(((?:\{\{[^}]*\}\}|[^)\s])+)/g)].map((m) => m[2]);
   const internal = links
@@ -189,11 +192,19 @@ for (const [k, v] of Object.entries(kinds)) console.log(`| ${k} | ${v} |`);
 console.log(`\nassets: ${assets.length}\n`);
 
 console.log('## posts\n');
-console.log('| file | fm | date | aliases | more | shortcodes | raw HTML (omitted on live) | images (missing) | internal links (broken) |');
+console.log(
+  '| file | fm | date | aliases | more | shortcodes | raw HTML (omitted on live) | images (missing) | internal links (broken) |',
+);
 console.log('| --- | --- | --- | ---: | :---: | --- | --- | --- | --- |');
 for (const r of report) {
-  const sc = Object.entries(r.shortcodes).map(([k, v]) => `${k}×${v}`).join(', ') || '-';
-  const html = Object.entries(r.rawHtmlTags).map(([k, v]) => `${k}×${v}`).join(', ') || '-';
+  const sc =
+    Object.entries(r.shortcodes)
+      .map(([k, v]) => `${k}×${v}`)
+      .join(', ') || '-';
+  const html =
+    Object.entries(r.rawHtmlTags)
+      .map(([k, v]) => `${k}×${v}`)
+      .join(', ') || '-';
   const omitted = r.rawHtmlOmittedOnLive ? ` (${r.rawHtmlOmittedOnLive})` : '';
   const missing = r.images.filter((i) => i.exists === false).length;
   const broken = r.internalLinks.filter((l) => l.resolves !== true).length;
@@ -207,13 +218,20 @@ for (const r of report)
   for (const [k, v] of [...Object.entries(r.codeFences), ...Object.entries(r.highlightShortcodeLangs)])
     fenceTotals[k] = (fenceTotals[k] ?? 0) + v;
 console.log('\n## code languages (fences + highlight shortcode)\n');
-console.log(Object.entries(fenceTotals).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k}×${v}`).join(', '));
+console.log(
+  Object.entries(fenceTotals)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, v]) => `${k}×${v}`)
+    .join(', '),
+);
 
 console.log('\n## problems\n');
 for (const r of report) {
   if (!r.live) console.log(`- ${r.slug}: permalink ${r.url} not on live`);
-  for (const i of r.images.filter((i) => i.exists === false)) console.log(`- ${r.slug}: image missing in static/: ${i.src}`);
-  for (const l of r.internalLinks.filter((l) => l.resolves !== true)) console.log(`- ${r.slug}: internal link ${l.kind}: ${l.href}`);
+  for (const i of r.images.filter((i) => i.exists === false))
+    console.log(`- ${r.slug}: image missing in static/: ${i.src}`);
+  for (const l of r.internalLinks.filter((l) => l.resolves !== true))
+    console.log(`- ${r.slug}: internal link ${l.kind}: ${l.href}`);
   for (const a of r.aliases) {
     const pub = pages.find((p) => p.url === a.published);
     if (!pub || pub.target !== r.url) console.log(`- ${r.slug}: alias ${a.declared} not published at ${a.published}`);
