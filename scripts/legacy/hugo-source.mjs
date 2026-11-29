@@ -73,6 +73,7 @@ export function urlize(term) {
 //     them under the post's directory and the Octopress URL itself is 404
 //   - "page/1/" of every paginated list, which Hugo points at the list
 export function legacyRedirects(posts, { octopress }) {
+  /** @type {Record<string, string>} */
   const out = {};
   for (const p of posts) {
     for (const alias of p.data.aliases ?? []) {

@@ -16,10 +16,10 @@ import { SITE } from '../lib/site.ts';
 const titleCase = (name: string) => name.replace(/(^|\s)(\S)/g, (_, s: string, c: string) => s + c.toUpperCase());
 const titled = (name: string) => `${titleCase(name)} on ${SITE.title}`;
 
-interface Props {
+type Props = {
   title: string;
   items: ReturnType<typeof postItem>[];
-}
+};
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
