@@ -26,6 +26,7 @@ npm test                # run the tests against dist/ (build first)
 npm run check           # what CI runs: format check, type check, build, tests
 npm run format          # format the code with Prettier
 npm run screenshot -- --dir dist --out <dir>   # screenshots of representative pages
+npm run check:live -- <dir>                     # compare the live site with a deployed copy
 ```
 
 ## Writing a post

@@ -63,6 +63,7 @@ to a post or to `static/` must keep both builds working.
 | `src/styles/` | All CSS: colors in `global.css`, font families in `fonts.css`, both as custom properties. |
 | `test/` | Unit tests, and migration tests that compare `dist/` with the live site. |
 | `scripts/screenshot.mjs` | Full-page screenshots of representative pages, for visual review. |
+| `scripts/check-live.mjs` | Compares the live site with a deployed copy, after a deploy or a rollback. |
 
 ## Checking a change
 

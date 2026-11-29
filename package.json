@@ -15,6 +15,7 @@
     "format:check": "prettier --check .",
     "check": "prettier --check . && astro check && astro build && node --test 'test/*.test.mjs'",
     "screenshot": "node scripts/screenshot.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "legacy:inventory": "node scripts/legacy/inventory.mjs",
     "legacy:tweets": "node scripts/legacy/extract-tweets.mjs",
     "legacy:text": "node scripts/legacy/snapshot-text.mjs"
