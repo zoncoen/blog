@@ -1,0 +1,12 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, paginate } from '../../lib/posts.ts';
+
+const [page] = paginate(await getPosts(), '/posts/');
+---
+
+<Base title="Posts">
+  <h1 class="page-title">Archive</h1>
+  <PostList page={page} />
+</Base>

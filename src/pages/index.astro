@@ -1,0 +1,12 @@
+---
+import PostList from '../components/PostList.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts, paginate } from '../lib/posts.ts';
+
+const [page] = paginate(await getPosts(), '/');
+---
+
+<Base>
+  <h1 class="sr-only">Degorgement: 最新の記事</h1>
+  <PostList page={page} />
+</Base>

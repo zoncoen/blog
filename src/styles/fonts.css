@@ -1,0 +1,14 @@
+/* IBM Plex Sans / IBM Plex Sans JP / IBM Plex Mono.
+   Japanese faces are split by unicode-range, so a page downloads only the
+   slices for the characters it uses. */
+@import '@fontsource-variable/ibm-plex-sans/wght.css';
+@import '@fontsource/ibm-plex-sans-jp/400.css';
+@import '@fontsource/ibm-plex-sans-jp/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+:root {
+  /* Latin first: the Latin glyphs of the JP face are narrower Plex Sans. */
+  --font-body: 'IBM Plex Sans Variable', 'IBM Plex Sans JP', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', monospace;
+  --font-weight-heading: 600;
+}
