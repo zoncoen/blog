@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, localDate } from '../../lib/posts.ts';
+
+// Every post on one page, newest year first. /posts/page/N/ keeps Hugo's
+// paginated lists because those URLs are public.
+const years = Map.groupBy(await getPosts(), (post) => localDate(post.data.date).slice(0, 4));
+---
+
+<Base title="Archive">
+  <h1 class="page-title">Archive</h1>
+  {
+    [...years].map(([year, posts]) => (
+      <section class="archive-year" aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <ol class="archive-list">
+          {posts.map((post) => (
+            <li>
+              <time datetime={post.data.date}>{localDate(post.data.date).slice(5)}</time>
+              <a href={post.data.permalink}>{post.data.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Base>

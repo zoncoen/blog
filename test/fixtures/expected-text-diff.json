@@ -1,0 +1,260 @@
+{
+  "_comment": [
+    "Reviewed differences between the Hugo site's post text (legacy-post-text.json) and the Astro build.",
+    "Each line falls in one of these groups; anything else fails the test:",
+    "1. Typographer: Hugo's Goldmark curled quotes and turned ... into an ellipsis; Astro renders the text as written (smartPunctuation off).",
+    "2. Raw HTML that Hugo dropped is rendered: <h3> headings and <br> line breaks.",
+    "3. Octopress {{ root_url }} links, printed by Hugo as literal Markdown, are links.",
+    "4. Amazon ad iframes are product cards (title, then the store name); Speaker Deck embeds are the player with an \"open\" link below.",
+    "5. Footnotes: the GFM footnote section carries a visually hidden 'Footnotes' heading and its back link is a plain arrow."
+  ],
+  "alfred-workflow-mail-searcher": {
+    "removed": [
+      "あとこの Workflow は あくまで Mail.app 内のメール検索なので，Thunderbird など他のメールクライアントを使ってる場合は使えないです…",
+      "Example: from:amyMeaning: Messages from Amy",
+      "Example: to:davidMeaning: All messages that were sent to David",
+      "Example: subject:dinnerMeaning: Messages that have the word “dinner” in the subject",
+      "is:starredis:unreadis:read",
+      "Example: is:read is:starred from:DavidMeaning: Messages from David that have been read and are marked with a star",
+      "全文検索をLIKE演算子でやってるのでデータが多いと結果が返ってくるのが遅い… FTS 3 + MeCab とか使ったらいいのでしょうが，DBへの変更は Mail.app がやるわけでどうするのが賢いのか思いついてない感じです．",
+      "そのうち何とかせねば…"
+    ],
+    "added": [
+      "あとこの Workflow は あくまで Mail.app 内のメール検索なので，Thunderbird など他のメールクライアントを使ってる場合は使えないです...",
+      "Example: from:amy",
+      "Meaning: Messages from Amy",
+      "Example: to:david",
+      "Meaning: All messages that were sent to David",
+      "Example: subject:dinner",
+      "Meaning: Messages that have the word \"dinner\" in the subject",
+      "is:starred",
+      "is:unread",
+      "is:read",
+      "Example: is:read is:starred from:David",
+      "Meaning: Messages from David that have been read and are marked with a star",
+      "全文検索をLIKE演算子でやってるのでデータが多いと結果が返ってくるのが遅い... FTS 3 + MeCab とか使ったらいいのでしょうが，DBへの変更は Mail.app がやるわけでどうするのが賢いのか思いついてない感じです．",
+      "そのうち何とかせねば..."
+    ]
+  },
+  "build-windows-pc": {
+    "removed": [],
+    "added": [
+      "AMD CPU Ryzen 5 2600 with Wraith Stealth cooler 【国内正規代理店品】 YD2600BBAFBOXAmazon.co.jp",
+      "AMD CPU Ryzen 7 2700X with Wraith Prism cooler YD270XBGAFBOXAmazon.co.jp",
+      "玄人志向 NVIDIA GeForce GTX 1660 搭載 グラフィックボード 6GB デュアルファンモデル GF-GTX1660-E6GB/OC/DFAmazon.co.jp",
+      "玄人志向 NVIDIA GeForce GTX 1660Ti 搭載 グラフィックボード 6GB デュアルファンモデル GF-GTX1660Ti-E6GB/DFAmazon.co.jp",
+      "MSI GeForce RTX 2060 AERO ITX 6G OC グラフィックスボード VD6857Amazon.co.jp",
+      "MSI B450 GAMING PLUS ATX ゲーミングマザーボード [AMD B450チップセット搭載] MB4527Amazon.co.jp",
+      "G.Skill DDR4メモリ DDR4-3200 16GBKit（8GB×2枚組）AMD Ryzen用メモリ F4-3200C16D-16GFXAmazon.co.jp",
+      "G.Skill F4-3200C14D-16GFX (DDR4-3200 CL14 8GB×2) AMD Ryzen用メモリAmazon.co.jp",
+      "CFD販売 SSD M.2 接続 NVMe PG2VN シリーズ 1TB CSSD-M2B01TPG2VNAmazon.co.jp",
+      "ANTEC 80PLUS GOLD認証取得 高効率高耐久電源ユニット NE750 GOLDAmazon.co.jp",
+      "Thermaltake Versa H26 Black/w casefan ミドルタワー型PCケース [ブラックモデル] CS7070 CA-1J5-00M1WN-01Amazon.co.jp",
+      "日本マイクロソフト Windows 10 Pro 日本語版Amazon.co.jp"
+    ]
+  },
+  "builderscon-sticker": {
+    "removed": [
+      "builderscon tokyo 2016 のチケットは発売後 3 時間程度で売り切れてしまったのですが、キャンセル等あれば若干数追加される “かも” とのことです。"
+    ],
+    "added": [
+      "builderscon tokyo 2016 のチケットは発売後 3 時間程度で売り切れてしまったのですが、キャンセル等あれば若干数追加される \"かも\" とのことです。"
+    ]
+  },
+  "changing-font-awesome-class": {
+    "removed": [
+      "“icon\"が\"fa\"に変わっただけではなく，“circle-arrow\"が\"arrow-circle\"に変わっていたりするあたりなんともアレですね．"
+    ],
+    "added": [
+      "\"icon\"が\"fa\"に変わっただけではなく，\"circle-arrow\"が\"arrow-circle\"に変わっていたりするあたりなんともアレですね．"
+    ]
+  },
+  "dash-snippet": {
+    "removed": [
+      "Dash を起動して下の画像で示している＋ボタンから “New Snippet” を選択します。",
+      "そして以下のように入力してみましょう。これで “,ml” と入力すると “example [at] gmail.com” と展開されるスニペットが登録されます。タグはつけとくとスニペットが増えてきた時に管理が楽になります。",
+      "右上のプルダウンメニューから Data を選択すると、展開文字列に “@date” という文字列が挿入されます。もちろんそのまま “@date” と挿入しても大丈夫です。",
+      "Dash のスニペットはプレースホルダーも使うことができます。デフォルトのプレースホルダーは “__hoge__” のようにアンダースコア 2 つで囲む形式です。以下の様なスニペットを登録してみましょう。",
+      "設定の “Snippet Library Location” を Dropbox のディレクトリにすれば OK です。"
+    ],
+    "added": [
+      "Dash を起動して下の画像で示している＋ボタンから \"New Snippet\" を選択します。",
+      "そして以下のように入力してみましょう。これで \",ml\" と入力すると \"example [at] gmail.com\" と展開されるスニペットが登録されます。タグはつけとくとスニペットが増えてきた時に管理が楽になります。",
+      "右上のプルダウンメニューから Data を選択すると、展開文字列に \"@date\" という文字列が挿入されます。もちろんそのまま \"@date\" と挿入しても大丈夫です。",
+      "Dash のスニペットはプレースホルダーも使うことができます。デフォルトのプレースホルダーは \"__hoge__\" のようにアンダースコア 2 つで囲む形式です。以下の様なスニペットを登録してみましょう。",
+      "設定の \"Snippet Library Location\" を Dropbox のディレクトリにすれば OK です。"
+    ]
+  },
+  "first-post": {
+    "removed": [
+      "このように，エンジニアにとってアウトプットは成長するために重要なものです．そのことは僕自身前々からわかってはいたのですが，なかなか重い腰をあげるには至っていませんでした．しかし来年から自分もエンジニアとして働くことが決まったため，このままではいけないと感じブログを開設しました．(決まってからもかなり時間があいていますが…)"
+    ],
+    "added": [
+      "このように，エンジニアにとってアウトプットは成長するために重要なものです．そのことは僕自身前々からわかってはいたのですが，なかなか重い腰をあげるには至っていませんでした．しかし来年から自分もエンジニアとして働くことが決まったため，このままではいけないと感じブログを開設しました．(決まってからもかなり時間があいていますが...)"
+    ]
+  },
+  "fluent-plugin-werkzeug-profiler": {
+    "removed": [
+      "[前回の記事]({{ root_url }}/blog/2013/11/12/werkzeug-wsgi-application-profiler)で紹介したように，Werkzeugのプロファイリング結果をファイルに出力します．あとはtd-agentのconfigに以下の感じで追加するだけです．",
+      "in_tailを拡張しているだけなので，新しいログをどんどんとってきてくれます．あとは[前々回の記事]({{ root_url }}/blog/2013/11/11/logging-system-with-fluentd-elasticsearch-kibana3/)で紹介したようにElasticSerchとKibana3と組み合わせれば，可視化・解析が簡単にできます．"
+    ],
+    "added": [
+      "前回の記事で紹介したように，Werkzeugのプロファイリング結果をファイルに出力します．あとはtd-agentのconfigに以下の感じで追加するだけです．",
+      "in_tailを拡張しているだけなので，新しいログをどんどんとってきてくれます．あとは前々回の記事で紹介したようにElasticSerchとKibana3と組み合わせれば，可視化・解析が簡単にできます．"
+    ]
+  },
+  "isucon3-final": {
+    "removed": [
+      "@yunazuno，@nerbaraki_m2とともに，ISUCONの予選に学生枠で参加して惨敗した話を前に[書いた]({{ root_url }}/blog/2013/10/07/participation-of-the-isucon3-preliminary/)のですが，上位のチームが再現確認でFailしたようで学生枠繰り上がりで本戦に出場できてしまいました．",
+      "[Fluentd + ElasticSearch + Kibana3で簡単に様々なログを可視化・解析する]({{ root_url }}//blog/2013/11/11/logging-system-with-fluentd-elasticsearch-kibana3/)",
+      "[WerkzeugでFlaskを使ったPythonのWebAppをプロファイリングする]({{ root_url }}/blog/2013/11/12/werkzeug-wsgi-application-profiler/)",
+      "本戦は予選TOP20組と学生枠3組，選抜2組の25組だったのですが，9:50くらいにヒカリエ11階にいったらすでにかなりの人数の参加者が揃っていました．エンジニアは朝弱いというのは迷信だったか…",
+      "デフォルトの状態でなんで動かないんだーと悩み続ける事になります…",
+      "この件は散々悩んだ挙句，えいやでベンチマークのworkloadをあげてみたら解決しました．理由は未だに理解できてません．わけがわからないよ…",
+      "そして最後はIconのDiffエラー…",
+      "これを解決することなくタイムアップで僕らのISUCON3本戦は終わったのでした…",
+      "進撃の巨人ネタですので旬過ぎてる感 ↩︎"
+    ],
+    "added": [
+      "@yunazuno，@nerbaraki_m2とともに，ISUCONの予選に学生枠で参加して惨敗した話を前に書いたのですが，上位のチームが再現確認でFailしたようで学生枠繰り上がりで本戦に出場できてしまいました．",
+      "Fluentd + ElasticSearch + Kibana3で簡単に様々なログを可視化・解析する",
+      "WerkzeugでFlaskを使ったPythonのWebAppをプロファイリングする",
+      "受付",
+      "本戦は予選TOP20組と学生枠3組，選抜2組の25組だったのですが，9:50くらいにヒカリエ11階にいったらすでにかなりの人数の参加者が揃っていました．エンジニアは朝弱いというのは迷信だったか...",
+      "本戦開始まで",
+      "本戦開始",
+      "デフォルトの状態でなんで動かないんだーと悩み続ける事になります...",
+      "昼食",
+      "午後",
+      "この件は散々悩んだ挙句，えいやでベンチマークのworkloadをあげてみたら解決しました．理由は未だに理解できてません．わけがわからないよ...",
+      "そして最後はIconのDiffエラー...",
+      "これを解決することなくタイムアップで僕らのISUCON3本戦は終わったのでした...",
+      "結果",
+      "懇親会",
+      "Footnotes",
+      "進撃の巨人ネタですので旬過ぎてる感 ↩"
+    ]
+  },
+  "logging-system-with-fluentd-elasticsearch-kibana3": {
+    "removed": [],
+    "added": [
+      "Fluentd",
+      "ElasticSearch",
+      "Kibana3",
+      "Nginx & MySQL",
+      "ElasticSearch",
+      "Fluentd",
+      "Kibana3"
+    ]
+  },
+  "minimum-http2": {
+    "removed": [],
+    "added": [
+      "Speaker Deck で開く"
+    ]
+  },
+  "mornin-with-google-home": {
+    "removed": [
+      "Google Home から IFTTT をキックして Pushbullet で送ったプッシュ通知をトリガーに Tasker で mornin’ の Android アプリを操作する",
+      "また、テレビやエアコンだけでなく mornin’ を使って起床時間にカーテンが自動的に開くようにしているのですが、これを取り付けていると手動でカーテンを開け閉めできずアプリ経由で操作しなければなりません。頻繁に開け閉めするわけではないとはいえ、毎回スマートフォンを手にとりアプリを起動して操作する事には煩わしさを感じていました。そこで mornin’ も Google Home から声で操作できるようにしました。",
+      "mornin’ をプログラマブルに利用するときの制約について",
+      "mornin’ には開発者向けの API や IFTTT との連携が用意されておらず、 Bluetooth で接続したスマートフォン上のアプリから操作することでしか操作できないため、今回は使っていない Nexus 5X を自動操作することで mornin’ を動かすことにしました。",
+      "mornin’",
+      "3. Tasker に mornin’ のアプリを操作する Task を登録する",
+      "4. Pushbullet の通知をトリガーに mornin’ を操作する"
+    ],
+    "added": [
+      "Google Home から IFTTT をキックして Pushbullet で送ったプッシュ通知をトリガーに Tasker で mornin' の Android アプリを操作する",
+      "また、テレビやエアコンだけでなく mornin' を使って起床時間にカーテンが自動的に開くようにしているのですが、これを取り付けていると手動でカーテンを開け閉めできずアプリ経由で操作しなければなりません。頻繁に開け閉めするわけではないとはいえ、毎回スマートフォンを手にとりアプリを起動して操作する事には煩わしさを感じていました。そこで mornin' も Google Home から声で操作できるようにしました。",
+      "mornin' をプログラマブルに利用するときの制約について",
+      "mornin' には開発者向けの API や IFTTT との連携が用意されておらず、 Bluetooth で接続したスマートフォン上のアプリから操作することでしか操作できないため、今回は使っていない Nexus 5X を自動操作することで mornin' を動かすことにしました。",
+      "mornin'",
+      "3. Tasker に mornin' のアプリを操作する Task を登録する",
+      "4. Pushbullet の通知をトリガーに mornin' を操作する"
+    ]
+  },
+  "participation-of-the-isucon3-preliminary": {
+    "removed": [
+      "MySQLからデータぶっこ抜いてMongoDBにつっこむinitスクリプトも書いて実装を終わらせようと頑張りましたが，後半皆で焦って色々いじったせいでエラーログが見にくかったりして実装自体間に合わずタイムアップ…",
+      "せっかくなのでMongoDB実装終わらしてから解散しようということでバグ取りを続けてなんとか完成させる．テストベンチを回すとMySQL実装の時とスコア変わらなくて絶望した．AMI提出して僕達のISUCONは終わりを迎えたのでした…",
+      "前半はうまく連携がとれていたが後半はボロボロだった．どうしてこうなった…",
+      "WebApp自体は@yunazunoがかなり手を加えてくれていたので，MySQLの設定とかちゃんとしてたらそれなりのスコアが出てたのではと思ったり…"
+    ],
+    "added": [
+      "MySQLからデータぶっこ抜いてMongoDBにつっこむinitスクリプトも書いて実装を終わらせようと頑張りましたが，後半皆で焦って色々いじったせいでエラーログが見にくかったりして実装自体間に合わずタイムアップ...",
+      "せっかくなのでMongoDB実装終わらしてから解散しようということでバグ取りを続けてなんとか完成させる．テストベンチを回すとMySQL実装の時とスコア変わらなくて絶望した．AMI提出して僕達のISUCONは終わりを迎えたのでした...",
+      "前半はうまく連携がとれていたが後半はボロボロだった．どうしてこうなった...",
+      "WebApp自体は@yunazunoがかなり手を加えてくれていたので，MySQLの設定とかちゃんとしてたらそれなりのスコアが出てたのではと思ったり..."
+    ]
+  },
+  "percol-autojump-with-zsh": {
+    "removed": [
+      "便利！！✌(‘ω’✌ )三 ✌(‘ω’)✌ 三( ✌‘ω’)✌",
+      "便利！！✌(‘ω’✌ )三 ✌(‘ω’)✌ 三( ✌‘ω’)✌"
+    ],
+    "added": [
+      "導入方法",
+      "簡単な使い方",
+      "オススメ利用法",
+      "便利！！✌('ω'✌ )三 ✌('ω')✌ 三( ✌'ω')✌",
+      "導入方法",
+      "便利！！✌('ω'✌ )三 ✌('ω')✌ 三( ✌'ω')✌"
+    ]
+  },
+  "plagger-2014": {
+    "removed": [
+      "今は代替となるような Web サービスがあったり、そもそも RSS フィードや Web hooks がきちんと用意されている Web サービスも多く、使っている方はあまり多くないようですが1、数年前には “それ Pla” という言葉が生まれるほど人気のプロダクトだったようです。",
+      "前述したとおり、Plagger は Perl で書かれた Plugin を使えば様々な処理をデータに加える事ができます。それによって Web ページをスクレイピングしてメールで送信したり、YouTube から特定のキーワードに合致した動画を自動でダウンロードして iPod に転送したり、“はらへった” というキーワードでの検索が行われたら自動でピザを注文するなど様々なことが実現できるようになっています。",
+      "要出典 ↩︎"
+    ],
+    "added": [
+      "今は代替となるような Web サービスがあったり、そもそも RSS フィードや Web hooks がきちんと用意されている Web サービスも多く、使っている方はあまり多くないようですが1、数年前には \"それ Pla\" という言葉が生まれるほど人気のプロダクトだったようです。",
+      "前述したとおり、Plagger は Perl で書かれた Plugin を使えば様々な処理をデータに加える事ができます。それによって Web ページをスクレイピングしてメールで送信したり、YouTube から特定のキーワードに合致した動画を自動でダウンロードして iPod に転送したり、\"はらへった\" というキーワードでの検索が行われたら自動でピザを注文するなど様々なことが実現できるようになっています。",
+      "Footnotes",
+      "要出典 ↩"
+    ]
+  },
+  "software-design-2019-10": {
+    "removed": [],
+    "added": [
+      "ソフトウェアデザイン 2019年10月号Amazon.co.jp"
+    ]
+  },
+  "unite-autojump": {
+    "removed": [
+      "テストフレームワークがたくさんあって悩ましい…"
+    ],
+    "added": [
+      "テストフレームワークがたくさんあって悩ましい..."
+    ]
+  },
+  "werkzeug-wsgi-application-profiler": {
+    "removed": [
+      "[前回の記事]({{ root_url }}/blog/2013/11/11/logging-system-with-fluentd-elasticsearch-kibana3/)に引き続きISUCONのために調べたことをまとめてみます．",
+      "ちなみに，[前回の記事]({{ root_url }}/blog/2013/11/11/logging-system-with-fluentd-elasticsearch-kibana3/)で紹介したkibanaで表示できるように，Fluentdのプラグインも書いてみました．",
+      "[fluent-plugin-werkzeug-profilerを書いた]({{ root_url }}/blog/2013/11/13/fluent-plugin-werkzeug-profiler)"
+    ],
+    "added": [
+      "前回の記事に引き続きISUCONのために調べたことをまとめてみます．",
+      "ちなみに，前回の記事で紹介したkibanaで表示できるように，Fluentdのプラグインも書いてみました．",
+      "fluent-plugin-werkzeug-profilerを書いた"
+    ]
+  },
+  "yapc-2014-impression": {
+    "removed": [
+      "nekogeruge_987 さんの発表。Twitter Driven Development しようという話。これは実は自分のトークでも同じようなことを言っていて、すげーわかるーって思いながら聞いてました。（僕も fluentd コミッタの方の “このクローズドソース野郎！” というような Tweet とか一方的に見てます :D）"
+    ],
+    "added": [
+      "nekogeruge_987 さんの発表。Twitter Driven Development しようという話。これは実は自分のトークでも同じようなことを言っていて、すげーわかるーって思いながら聞いてました。（僕も fluentd コミッタの方の \"このクローズドソース野郎！\" というような Tweet とか一方的に見てます :D）"
+    ]
+  },
+  "yapc-2014-talk": {
+    "removed": [
+      "初参加の YAPC で “初心者が Web エンジニアのコミュニティに触れてみて感じたこと - ゆとりエンジニアの成長戦略” という長ったらしくて何を言いたいのかわからないタイトルでエモーショナルにトークした。"
+    ],
+    "added": [
+      "初参加の YAPC で \"初心者が Web エンジニアのコミュニティに触れてみて感じたこと - ゆとりエンジニアの成長戦略\" という長ったらしくて何を言いたいのかわからないタイトルでエモーショナルにトークした。",
+      "Speaker Deck で開く"
+    ]
+  }
+}

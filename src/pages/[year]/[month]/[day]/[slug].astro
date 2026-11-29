@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { urlize } from '../../../../../scripts/legacy/hugo-source.mjs';
+import Base from '../../../../layouts/Base.astro';
+import { excerpt, getPosts, localDate, type Post } from '../../../../lib/posts.ts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => {
+    const [, year, month, day, slug] = post.data.permalink.split('/');
+    return {
+      params: { year, month, day, slug },
+      props: { post, newer: posts[i - 1], older: posts[i + 1] },
+    };
+  });
+}
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const ogp = `/ogp/${post.id}.png`;
+const image = existsSync(`static${ogp}`) ? ogp : undefined;
+const description = excerpt(post, 200) || undefined;
+---
+
+<Base title={post.data.title} description={description} image={image} type="article" published={post.data.date}>
+  <article class="post">
+    <header class="post-header">
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.date}>{localDate(post.data.date)}</time>
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tags" aria-label="タグ">
+              {post.data.tags.map((tag) => (
+                <li>
+                  <a href={`/tags/${urlize(tag)}/`}>{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+    <div class="post-body">
+      <Content />
+    </div>
+  </article>
+  <nav class="post-nav" aria-label="前後の記事">
+    {
+      newer && (
+        <a class="newer" href={newer.data.permalink} rel="next">
+          <span class="post-nav-label">Newer</span>
+          <span class="post-nav-title">{newer.data.title}</span>
+        </a>
+      )
+    }
+    {
+      older && (
+        <a class="older" href={older.data.permalink} rel="prev">
+          <span class="post-nav-label">Older</span>
+          <span class="post-nav-title">{older.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</Base>

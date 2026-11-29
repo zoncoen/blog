@@ -1,0 +1,253 @@
+{
+  "/categories/blog/index.xml": [
+    "Blog on Degorgement",
+    "First step"
+  ],
+  "/categories/book/index.xml": [
+    "Book on Degorgement",
+    "Software Design 2019 年 10 月号に寄稿させていただきました"
+  ],
+  "/categories/conference/index.xml": [
+    "Conference on Degorgement",
+    "builderscon にスタッフとして参加しました",
+    "builderscon ステッカーが届きました",
+    "はじめての YAPC::Asia (2014)",
+    "YAPC::Asia 2014 でエモいトークをした",
+    "Gotanda.pm #1 に参加してきました"
+  ],
+  "/categories/index.xml": [
+    "Categories on Degorgement",
+    "Misc",
+    "Programming",
+    "Book",
+    "Conference",
+    "Tips",
+    "Blog"
+  ],
+  "/categories/misc/index.xml": [
+    "Misc on Degorgement",
+    "GAINWARD GeForce RTX 3070 Ti Phoenix を購入した",
+    "AMD Ryzen でゲーミング PC を組んだ"
+  ],
+  "/categories/programming/index.xml": [
+    "Programming on Degorgement",
+    "chezmoi で dotfiles を管理する",
+    "Hugo v0.57.0 の breaking change",
+    "Bazel を使うための準備（Vim 編）",
+    "Circle CI で Go のテストを並列に実行する",
+    "Google の新しい OS「Fuchsia」を macOS 上で動かしてみる",
+    "Google Home と mornin' を使って声でカーテンを開閉する",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "goyacc を使って簡単な jq like query parser を作る",
+    "Perl の HTTP/2 事情",
+    "Plagger 入門 in 2014",
+    "Go で HTTP/2 最速実装やってみた",
+    "初心者がGoでpercolを実装してみた",
+    "Gmail ライクにメールを検索する Alfred Workflow をつくった",
+    "unite-autojumpをつくった",
+    "ライフチェンジングなpercolとautojumpの紹介"
+  ],
+  "/categories/tips/index.xml": [
+    "Tips on Degorgement",
+    "Dashのスニペット機能の紹介"
+  ],
+  "/index.xml": [
+    "Degorgement",
+    "GAINWARD GeForce RTX 3070 Ti Phoenix を購入した",
+    "chezmoi で dotfiles を管理する",
+    "Hugo v0.57.0 の breaking change",
+    "Software Design 2019 年 10 月号に寄稿させていただきました",
+    "AMD Ryzen でゲーミング PC を組んだ",
+    "Bazel を使うための準備（Vim 編）",
+    "Circle CI で Go のテストを並列に実行する",
+    "Google の新しい OS「Fuchsia」を macOS 上で動かしてみる",
+    "Google Home と mornin' を使って声でカーテンを開閉する",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "builderscon にスタッフとして参加しました",
+    "builderscon ステッカーが届きました",
+    "goyacc を使って簡単な jq like query parser を作る",
+    "Perl の HTTP/2 事情",
+    "Plagger 入門 in 2014"
+  ],
+  "/posts/index.xml": [
+    "Posts on Degorgement",
+    "GAINWARD GeForce RTX 3070 Ti Phoenix を購入した",
+    "chezmoi で dotfiles を管理する",
+    "Hugo v0.57.0 の breaking change",
+    "Software Design 2019 年 10 月号に寄稿させていただきました",
+    "AMD Ryzen でゲーミング PC を組んだ",
+    "Bazel を使うための準備（Vim 編）",
+    "Circle CI で Go のテストを並列に実行する",
+    "Google の新しい OS「Fuchsia」を macOS 上で動かしてみる",
+    "Google Home と mornin' を使って声でカーテンを開閉する",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "builderscon にスタッフとして参加しました",
+    "builderscon ステッカーが届きました",
+    "goyacc を使って簡単な jq like query parser を作る",
+    "Perl の HTTP/2 事情",
+    "Plagger 入門 in 2014"
+  ],
+  "/tags/alfred/index.xml": [
+    "Alfred on Degorgement",
+    "Gmail ライクにメールを検索する Alfred Workflow をつくった"
+  ],
+  "/tags/bazel/index.xml": [
+    "Bazel on Degorgement",
+    "Bazel を使うための準備（Vim 編）"
+  ],
+  "/tags/blog/index.xml": [
+    "Blog on Degorgement",
+    "Hugo v0.57.0 の breaking change",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "First step"
+  ],
+  "/tags/book/index.xml": [
+    "Book on Degorgement",
+    "Software Design 2019 年 10 月号に寄稿させていただきました"
+  ],
+  "/tags/ci/index.xml": [
+    "CI on Degorgement",
+    "Circle CI で Go のテストを並列に実行する"
+  ],
+  "/tags/conference/index.xml": [
+    "Conference on Degorgement",
+    "builderscon にスタッフとして参加しました",
+    "builderscon ステッカーが届きました",
+    "はじめての YAPC::Asia (2014)",
+    "YAPC::Asia 2014 でエモいトークをした",
+    "Gotanda.pm #1 に参加してきました"
+  ],
+  "/tags/elasticsearch/index.xml": [
+    "ElasticSearch on Degorgement",
+    "Fluentd + ElasticSearch + Kibana3で簡単に様々なログを可視化・解析する"
+  ],
+  "/tags/fluentd/index.xml": [
+    "Fluentd on Degorgement",
+    "fluent-plugin-werkzeug-profilerを書いた",
+    "Fluentd + ElasticSearch + Kibana3で簡単に様々なログを可視化・解析する"
+  ],
+  "/tags/font/index.xml": [
+    "Font on Degorgement",
+    "Font Awesomeのクラス名が変わっていた件"
+  ],
+  "/tags/fuchsia/index.xml": [
+    "Fuchsia on Degorgement",
+    "Google の新しい OS「Fuchsia」を macOS 上で動かしてみる"
+  ],
+  "/tags/go/index.xml": [
+    "Go on Degorgement",
+    "chezmoi で dotfiles を管理する",
+    "Hugo v0.57.0 の breaking change",
+    "Software Design 2019 年 10 月号に寄稿させていただきました",
+    "Circle CI で Go のテストを並列に実行する",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "goyacc を使って簡単な jq like query parser を作る",
+    "Go で HTTP/2 最速実装やってみた",
+    "初心者がGoでpercolを実装してみた"
+  ],
+  "/tags/google-home/index.xml": [
+    "Google Home on Degorgement",
+    "Google Home と mornin' を使って声でカーテンを開閉する"
+  ],
+  "/tags/http/2/index.xml": [
+    "HTTP/2 on Degorgement",
+    "Perl の HTTP/2 事情",
+    "Go で HTTP/2 最速実装やってみた"
+  ],
+  "/tags/hugo/index.xml": [
+    "Hugo on Degorgement",
+    "Hugo v0.57.0 の breaking change",
+    "ブログで使う static site generator を Octopress から Hugo に移行した"
+  ],
+  "/tags/index.xml": [
+    "Tags on Degorgement",
+    "Windows",
+    "Go",
+    "Shell",
+    "Tool",
+    "Blog",
+    "Hugo",
+    "Book",
+    "Ryzen",
+    "Bazel",
+    "Vim",
+    "CI",
+    "Test",
+    "Tips",
+    "Fuchsia",
+    "Os"
+  ],
+  "/tags/isucon/index.xml": [
+    "Isucon on Degorgement",
+    "今回のISUCON3本戦で我々は，いや，今回も...くっ...なんの成果も!!得られませんでした!! #isucon",
+    "ISUCON3予選に学生枠で参加してみた #isucon"
+  ],
+  "/tags/kibana/index.xml": [
+    "Kibana on Degorgement",
+    "fluent-plugin-werkzeug-profilerを書いた",
+    "Fluentd + ElasticSearch + Kibana3で簡単に様々なログを可視化・解析する"
+  ],
+  "/tags/os/index.xml": [
+    "Os on Degorgement",
+    "Google の新しい OS「Fuchsia」を macOS 上で動かしてみる"
+  ],
+  "/tags/perl/index.xml": [
+    "Perl on Degorgement",
+    "Perl の HTTP/2 事情",
+    "Plagger 入門 in 2014",
+    "Gmail ライクにメールを検索する Alfred Workflow をつくった"
+  ],
+  "/tags/plagger/index.xml": [
+    "Plagger on Degorgement",
+    "Plagger 入門 in 2014"
+  ],
+  "/tags/plugin/index.xml": [
+    "Plugin on Degorgement",
+    "fluent-plugin-werkzeug-profilerを書いた"
+  ],
+  "/tags/python/index.xml": [
+    "Python on Degorgement",
+    "WerkzeugでFlaskを使ったPythonのWebAppをプロファイリングする"
+  ],
+  "/tags/ryzen/index.xml": [
+    "Ryzen on Degorgement",
+    "AMD Ryzen でゲーミング PC を組んだ"
+  ],
+  "/tags/shell/index.xml": [
+    "Shell on Degorgement",
+    "chezmoi で dotfiles を管理する"
+  ],
+  "/tags/test/index.xml": [
+    "Test on Degorgement",
+    "Circle CI で Go のテストを並列に実行する"
+  ],
+  "/tags/text-editor/index.xml": [
+    "Text Editor on Degorgement",
+    "Gingerを使って英文校正を行うSublime Textプラグインをつくった"
+  ],
+  "/tags/tips/index.xml": [
+    "Tips on Degorgement",
+    "Circle CI で Go のテストを並列に実行する",
+    "Dashのスニペット機能の紹介"
+  ],
+  "/tags/tool/index.xml": [
+    "Tool on Degorgement",
+    "chezmoi で dotfiles を管理する",
+    "Hugo v0.57.0 の breaking change",
+    "ブログで使う static site generator を Octopress から Hugo に移行した",
+    "goyacc を使って簡単な jq like query parser を作る",
+    "初心者がGoでpercolを実装してみた",
+    "Gmail ライクにメールを検索する Alfred Workflow をつくった",
+    "ライフチェンジングなpercolとautojumpの紹介"
+  ],
+  "/tags/vim/index.xml": [
+    "Vim on Degorgement",
+    "Bazel を使うための準備（Vim 編）",
+    "unite-autojumpをつくった"
+  ],
+  "/tags/windows/index.xml": [
+    "Windows on Degorgement",
+    "GAINWARD GeForce RTX 3070 Ti Phoenix を購入した",
+    "AMD Ryzen でゲーミング PC を組んだ"
+  ]
+}

@@ -1,0 +1,36 @@
+---
+import { excerpt, localDate, type Page, pageUrl, type Post } from '../lib/posts.ts';
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    page.items.map((post) => (
+      <li>
+        <article>
+          <time datetime={post.data.date}>{localDate(post.data.date)}</time>
+          <h2>
+            <a href={post.data.permalink}>{post.data.title}</a>
+          </h2>
+          <p class="post-excerpt">{excerpt(post)}</p>
+        </article>
+      </li>
+    ))
+  }
+</ol>
+{
+  page.last > 1 && (
+    <nav class="pagination" aria-label="ページ">
+      {page.current > 1 && <a href={pageUrl(page.base, page.current - 1)} rel="prev">Newer</a>}
+      <span>
+        {page.current} / {page.last}
+      </span>
+      {page.current < page.last && <a href={pageUrl(page.base, page.current + 1)} rel="next">Older</a>}
+    </nav>
+  )
+}

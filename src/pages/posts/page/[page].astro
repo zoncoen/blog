@@ -1,0 +1,18 @@
+---
+import PostList from '../../../components/PostList.astro';
+import Base from '../../../layouts/Base.astro';
+import { getPosts, type Page, paginate, type Post } from '../../../lib/posts.ts';
+
+export async function getStaticPaths() {
+  return paginate(await getPosts(), '/posts/')
+    .slice(1)
+    .map((page) => ({ params: { page: String(page.current) }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: Page<Post> };
+---
+
+<Base title={`Posts: page ${page.current}`}>
+  <h1 class="page-title">Archive <span class="page-number">{page.current} / {page.last}</span></h1>
+  <PostList page={page} />
+</Base>

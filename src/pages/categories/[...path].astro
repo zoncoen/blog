@@ -1,0 +1,14 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { type TermPageProps, termPaths } from '../../lib/term-paths.ts';
+
+export const getStaticPaths = () => termPaths('categories');
+
+const { page, name } = Astro.props as TermPageProps;
+---
+
+<Base title={name}>
+  <h1 class="page-title">{name}</h1>
+  <PostList page={page} />
+</Base>

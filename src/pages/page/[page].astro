@@ -1,0 +1,19 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Page, paginate, type Post } from '../../lib/posts.ts';
+
+// Page 1 is "/"; /page/1/ is a redirect (astro.config.mjs).
+export async function getStaticPaths() {
+  return paginate(await getPosts(), '/')
+    .slice(1)
+    .map((page) => ({ params: { page: String(page.current) }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: Page<Post> };
+---
+
+<Base title={`Page ${page.current}`}>
+  <h1 class="sr-only">記事一覧 {page.current} ページ目</h1>
+  <PostList page={page} />
+</Base>
