@@ -8,8 +8,8 @@
 // already has a width or height is left as the author wrote it.
 //
 // Writes dist/ and a cache of the copies in node_modules/.cache/; static/ is
-// never touched. A copy's name carries a hash of the source and the encode
-// settings, so changing them never reuses an old copy.
+// never touched. A copy's name carries a hash of the source and of the
+// settings it is made with, so changing them never reuses an old copy.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -44,8 +44,10 @@ async function describe(dist, src, cacheDir) {
   const width = swap ? meta.height : meta.width;
   const height = swap ? meta.width : meta.height;
   // PNGs here are screenshots with text, which needs a higher quality.
-  const quality = /\.png$/i.test(path) ? 90 : 80;
-  const hash = createHash('sha256').update(input).update(`webp q${quality}`).digest('hex').slice(0, 12);
+  // Every option of the encode below lives in `encode` and is hashed into the
+  // name; the target width is added to the resize options and named apart.
+  const encode = { resize: {}, webp: { quality: /\.png$/i.test(path) ? 90 : 80 } };
+  const hash = createHash('sha256').update(input).update(JSON.stringify(encode)).digest('hex').slice(0, 12);
   // URL-safe: the copy's name is used in srcset as is.
   const base = path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[^\w-]/g, '_');
   const copies = [];
@@ -54,7 +56,7 @@ async function describe(dist, src, cacheDir) {
       const name = `${base}-${hash}-${w}.webp`;
       const cached = join(cacheDir, name);
       if (!existsSync(cached)) {
-        writeFileSync(cached, await sharp(input).rotate().resize({ width: w }).webp({ quality }).toBuffer());
+        writeFileSync(cached, await sharp(input).rotate().resize({ ...encode.resize, width: w }).webp(encode.webp).toBuffer());
       }
       writeFileSync(join(dist, OUT_DIR, name), readFileSync(cached));
       copies.push({ url: `/${OUT_DIR}/${name}`, w });

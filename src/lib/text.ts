@@ -1,7 +1,7 @@
 // Plain-text helpers for HTML produced by the Markdown renderer.
 
-// The named entities the renderer and src/lib/embeds.ts emit; others are
-// written as numeric references or as the character itself.
+// Covers the named entities the renderer and src/lib/embeds.ts emit (amp,
+// lt, gt, quot, mdash) and a few common ones; an unknown one stays as written.
 const ENTITIES: Record<string, string> = {
   amp: '&',
   lt: '<',

@@ -7,10 +7,14 @@ import { postItem, rss } from '../lib/feed.ts';
 import { getPosts, type TaxonomyKey, terms } from '../lib/posts.ts';
 import { SITE } from '../lib/site.ts';
 
-// Hugo titled every feed but the home one "<Title> on <site>", upper-casing
-// the first letter of each word of the section or term and keeping the rest
-// ("text editor" -> "Text Editor", "HTTP/2" as is); readers show this title.
-const titled = (name: string) => `${name.replace(/(^|\s)(\S)/g, (_, s: string, c: string) => s + c.toUpperCase())} on ${SITE.title}`;
+// Hugo shows a section or term in feeds in title case, and titles every feed
+// but the home one "<Title> on <site>". Upper-casing the first letter of each
+// word gives Hugo's result for every current term ("text editor" -> "Text
+// Editor", "HTTP/2" as is); Hugo's AP style differs for words like "of" or
+// "e-mail", which no term uses. test/fixtures/legacy-feed-titles.json pins
+// every title.
+const titleCase = (name: string) => name.replace(/(^|\s)(\S)/g, (_, s: string, c: string) => s + c.toUpperCase());
+const titled = (name: string) => `${titleCase(name)} on ${SITE.title}`;
 
 interface Props {
   title: string;
@@ -33,7 +37,7 @@ export const getStaticPaths = (async () => {
         title: titled(label),
         // Hugo lists terms by their newest post.
         items: list
-          .map((t) => ({ title: t.name, link: `/${key}/${t.slug}/`, date: t.posts[0].data.date, description: '' }))
+          .map((t) => ({ title: titleCase(t.name), link: `/${key}/${t.slug}/`, date: t.posts[0].data.date, description: '' }))
           .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)),
       },
     });
