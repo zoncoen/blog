@@ -101,11 +101,64 @@ summary page, unpack it into `dist/`, and run `npm run preview`.
 
 ## Deployment
 
-The live site is built by Hugo from `main` and published by
-`.github/workflows/gh-pages.yml` to the `gh-pages` branch, which GitHub
-Pages serves at `blog.zoncoen.net`. `.github/workflows/astro.yml` builds
-and tests the Astro site but does not deploy it. Switching the live site
-to the Astro build is a separate change that needs the owner's approval.
+GitHub Pages serves `blog.zoncoen.net` from the source set in Settings →
+Pages → Build and deployment → Source:
+
+- **Deploy from a branch** (`gh-pages`, `/ (root)`) serves the Hugo site.
+  `.github/workflows/gh-pages.yml` builds it on every push to `main` and
+  commits it to the `gh-pages` branch. This is the source until the
+  switch-over, and the one to roll back to after it.
+- **GitHub Actions** serves the Astro site. Run
+  `.github/workflows/astro.yml` by hand on `main` (Actions → astro → Run
+  workflow): it runs every check, builds the site and deploys it with
+  `actions/deploy-pages`. A push to `main` does not deploy it.
+
+A run by hand deploys only when `main` is an allowed deployment branch
+of the `github-pages` environment (Settings → Environments →
+`github-pages` → Deployment branches). Once it is, the run puts the
+Astro site live whatever the Pages source is, because the rules of a
+protected environment take precedence over the source branch
+([deploy-pages, Security Considerations](https://github.com/actions/deploy-pages#security-considerations)).
+Run it only to put the Astro site live.
+
+`gh-pages.yml` keeps running on every push to `main` whatever the Pages
+source is, so the `gh-pages` branch keeps a Hugo build of the latest
+posts to roll back to. While
+`gh-pages.yml` exists, a post must build with both; see
+[Writing a post](#writing-a-post).
+
+### Checking the live site
+
+After a deploy or a rollback, compare the live site with the files that
+were deployed. The script checks that every file comes back with the
+same bytes, that every URL of the Hugo site answers 200, and that a
+missing page answers 404.
+
+```sh
+# After a deploy: the artifact of that run (kept for one day)
+gh run download <run-id> --name github-pages --dir <tmp>
+mkdir <tmp>/site && tar -xf <tmp>/artifact.tar -C <tmp>/site
+npm run check:live -- <tmp>/site
+
+# After a rollback: the gh-pages branch
+git fetch origin gh-pages
+mkdir <tmp>/hugo && git archive origin/gh-pages | tar -x -C <tmp>/hugo
+npm run check:live -- <tmp>/hugo
+```
+
+GitHub Pages lets caches keep a file for up to 10 minutes
+(`Cache-Control: max-age=600`). A difference right after a deploy can be
+the previous version; check again after 10 minutes before acting on it.
+
+### Rolling back to the Hugo site
+
+1. In Settings → Pages, set Source to Deploy from a branch, with branch
+   `gh-pages` and folder `/ (root)`. Check that the custom domain is
+   still `blog.zoncoen.net` and Enforce HTTPS is still on.
+2. In Settings → Environments → `github-pages` → Deployment branches,
+   remove `main`. Otherwise a run of `astro.yml` by hand would put the
+   Astro site live again.
+3. Check the live site against the `gh-pages` branch, as above.
 
 ## For coding agents
 

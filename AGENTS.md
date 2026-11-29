@@ -20,12 +20,15 @@ keep and must not do.
 
 ## Two builds of one source
 
-The live site is still built by Hugo (`config.toml`, `layouts/`,
-`themes/`) and published by `.github/workflows/gh-pages.yml` on every
-push to `main`. The Astro site (`src/`, `astro.config.mjs`) builds the
-same `content/posts/` and `static/`, and `.github/workflows/astro.yml`
-checks it, but nothing deploys it yet. Until the switch-over, a change
-to a post or to `static/` must keep both builds working.
+The Hugo site (`config.toml`, `layouts/`, `themes/`) is built by
+`.github/workflows/gh-pages.yml` on every push to `main` into the
+`gh-pages` branch. The Astro site (`src/`, `astro.config.mjs`) builds the
+same `content/posts/` and `static/`; `.github/workflows/astro.yml` checks
+it, and a run started by hand on `main` deploys it to the live site,
+whatever the GitHub Pages source is, once `main` is an allowed
+deployment branch of the `github-pages` environment (README,
+Deployment). While `gh-pages.yml` exists, a change to a post or to `static/` must
+keep both builds working.
 
 ## Rules
 
@@ -37,9 +40,9 @@ to a post or to `static/` must keep both builds working.
   offset, and the aliases are live redirects.
 - Do not move or rename files under `static/`; they are served at the
   same paths.
-- Do not deploy. Do not push to `main`, run the deploy workflow, or change
-  GitHub Pages, DNS or repository settings. Work on a branch and open a
-  pull request; the owner merges.
+- Do not deploy. Do not push to `main`, run `astro.yml` by hand (that
+  deploys), or change GitHub Pages, DNS or repository settings. Work on
+  a branch and open a pull request; the owner merges.
 - Do not add React, Tailwind, a UI component library, a CMS or a
   client-side script to the pages. A new dependency needs a clear benefit
   for reading or maintenance; pin its exact version.
