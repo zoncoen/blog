@@ -1,6 +1,7 @@
 // @ts-check
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
+import responsiveImages from './src/integrations/responsive-images.mjs';
 import { legacyRedirects, readPosts } from './scripts/legacy/hugo-source.mjs';
 
 export default defineConfig({
@@ -11,6 +12,13 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   redirects: legacyRedirects(readPosts(), { octopress: true }),
+  integrations: [responsiveImages()],
+  vite: {
+    // Vite inlines files under 4 KiB as data URIs, which put ~250 small font
+    // subsets into the render-blocking stylesheet (350 KiB). Fonts must stay
+    // separate files so a page downloads only the subsets it uses.
+    build: { assetsInlineLimit: 0 },
+  },
   markdown: {
     processor: satteri({
       // Posts render with the punctuation written in the file. Hugo's

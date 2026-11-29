@@ -124,12 +124,30 @@ test('feeds and page metadata carry no footnote markers, shortcodes, root_url or
   assert.deepEqual(leaks, []);
 });
 
+test('every local image declares its size, and its copies are WebP files no wider than it', () => {
+  const problems = [];
+  for (const post of readPosts()) {
+    const html = astroPostBody(readFileSync(distFile(post.path), 'utf8'));
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      const src = tag.match(/\ssrc="([^"]+)"/)?.[1] ?? '';
+      if (!src.startsWith('/')) continue;
+      const width = Number(tag.match(/\swidth="(\d+)"/)?.[1]);
+      if (!(width > 0 && /\sheight="\d+"/.test(tag))) problems.push(`${post.slug}: ${src} has no size`);
+      for (const [, url, w] of (tag.match(/\ssrcset="([^"]+)"/)?.[1] ?? '').matchAll(/(\S+) (\d+)w/g)) {
+        if (!(url.endsWith('.webp') && Number(w) <= width)) problems.push(`${post.slug}: ${url} ${w}w`);
+      }
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
 describe('links and images inside posts resolve', () => {
   for (const post of readPosts()) {
     test(post.slug, () => {
       const html = astroPostBody(readFileSync(distFile(post.path), 'utf8'));
-      const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)]
-        .map((m) => m[1].replace(/&amp;/g, '&'))
+      const srcset = [...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((c) => c.trim().split(/\s+/)[0]));
+      const refs = [...[...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]), ...srcset]
+        .map((u) => u.replace(/&amp;/g, '&'))
         .map((u) => (u.startsWith(SITE) ? u.slice(SITE.length) || '/' : u))
         .filter((u) => u.startsWith('/') && !u.startsWith('//'))
         .map((u) => u.split(/[?#]/)[0]);
