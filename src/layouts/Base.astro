@@ -11,9 +11,11 @@ interface Props {
   type?: 'website' | 'article';
   /** An article's date as written in its frontmatter (ISO 8601 with offset). */
   published?: string;
+  /** For pages served at URLs other than their own (404): no canonical, not indexed. */
+  noindex?: boolean;
 }
 
-const { title, description = SITE.bio, image = '/ogp/default.png', type = 'website', published } = Astro.props;
+const { title, description = SITE.bio, image = '/ogp/default.png', type = 'website', published, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const imageUrl = new URL(image, SITE.url).href;
@@ -26,11 +28,11 @@ const imageUrl = new URL(image, SITE.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/index.xml" />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:type" content={type} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />

@@ -141,6 +141,27 @@ test('every local image declares its size, and its copies are WebP files no wide
   assert.deepEqual(problems, []);
 });
 
+test('every page but 404 has a canonical URL to itself, and every og:image exists', () => {
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)],
+    );
+  const problems = [];
+  for (const f of walk(DIST).filter((f) => f.endsWith('.html'))) {
+    const html = readFileSync(f, 'utf8');
+    if (redirectTarget(f) !== undefined) continue;
+    const url = `/${f.slice(DIST.length + 1)}`.replace(/index\.html$/, '');
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    // GitHub Pages serves 404.html at any missing URL, so it has no URL of its own.
+    if (url === '/404.html') {
+      if (canonical || !html.includes('<meta name="robots" content="noindex">')) problems.push(`${url}: indexable`);
+    } else if (canonical !== `${SITE}${url}`) problems.push(`${url}: canonical ${canonical}`);
+    const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '';
+    if (!image.startsWith(`${SITE}/`) || !existsSync(join(DIST, image.slice(SITE.length)))) problems.push(`${url}: og:image ${image}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
 describe('links and images inside posts resolve', () => {
   for (const post of readPosts()) {
     test(post.slug, () => {
