@@ -183,6 +183,18 @@ test('every page but 404 has a canonical URL to itself, and every og:image exist
   assert.deepEqual(problems, []);
 });
 
+// A post without its own card would share the default one; `make ogp` makes it.
+test('every post page uses its own OGP image', () => {
+  const missing = readPosts().filter((post) => {
+    const html = readFileSync(distFile(post.path), 'utf8');
+    return !html.includes(`<meta property="og:image" content="${SITE}/ogp/${post.slug}.png">`);
+  });
+  assert.deepEqual(
+    missing.map((p) => p.slug),
+    [],
+  );
+});
+
 describe('links and images inside posts resolve', () => {
   for (const post of readPosts()) {
     test(post.slug, () => {
