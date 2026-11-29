@@ -35,17 +35,15 @@ const description = excerpt(post, 200) || undefined;
       <h1>{post.data.title}</h1>
       <div class="post-meta">
         <time datetime={post.data.date}>{localDate(post.data.date)}</time>
-        {
-          post.data.tags.length > 0 && (
-            <ul class="tags" aria-label="タグ">
-              {post.data.tags.map((tag) => (
-                <li>
-                  <a href={`/tags/${urlize(tag)}/`}>{tag}</a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        {post.data.tags.length > 0 && (
+          <ul class="tags" aria-label="タグ">
+            {post.data.tags.map((tag) => (
+              <li>
+                <a href={`/tags/${urlize(tag)}/`}>{tag}</a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </header>
     <div class="post-body">
@@ -53,21 +51,17 @@ const description = excerpt(post, 200) || undefined;
     </div>
   </article>
   <nav class="post-nav" aria-label="前後の記事">
-    {
-      newer && (
-        <a class="newer" href={newer.data.permalink} rel="next">
-          <span class="post-nav-label">Newer</span>
-          <span class="post-nav-title">{newer.data.title}</span>
-        </a>
-      )
-    }
-    {
-      older && (
-        <a class="older" href={older.data.permalink} rel="prev">
-          <span class="post-nav-label">Older</span>
-          <span class="post-nav-title">{older.data.title}</span>
-        </a>
-      )
-    }
+    {newer && (
+      <a class="newer" href={newer.data.permalink} rel="next">
+        <span class="post-nav-label">Newer</span>
+        <span class="post-nav-title">{newer.data.title}</span>
+      </a>
+    )}
+    {older && (
+      <a class="older" href={older.data.permalink} rel="prev">
+        <span class="post-nav-label">Older</span>
+        <span class="post-nav-title">{older.data.title}</span>
+      </a>
+    )}
   </nav>
 </Base>

@@ -3,7 +3,25 @@
 // minified attributes, <budoux-ja> wrappers) disappear; each block element
 // becomes its own line and whitespace inside a line is collapsed.
 
-const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', mdash: '—', ndash: '–', hellip: '…', mldr: '…', copy: '©', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+const NAMED = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  nbsp: ' ',
+  mdash: '—',
+  ndash: '–',
+  hellip: '…',
+  mldr: '…',
+  copy: '©',
+  laquo: '«',
+  raquo: '»',
+  rsquo: '’',
+  lsquo: '‘',
+  rdquo: '”',
+  ldquo: '“',
+};
 
 export function decodeEntities(s) {
   return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -15,7 +33,8 @@ export function decodeEntities(s) {
   });
 }
 
-const BLOCK = /<\/?(?:p|div|h[1-6]|li|ul|ol|pre|blockquote|figure|figcaption|table|thead|tbody|tr|td|th|hr|br|section|footer|dl|dt|dd)\b[^>]*>/gi;
+const BLOCK =
+  /<\/?(?:p|div|h[1-6]|li|ul|ol|pre|blockquote|figure|figcaption|table|thead|tbody|tr|td|th|hr|br|section|footer|dl|dt|dd)\b[^>]*>/gi;
 
 export function htmlToLines(html) {
   const text = html

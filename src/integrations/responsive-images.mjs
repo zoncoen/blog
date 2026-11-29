@@ -54,7 +54,11 @@ async function describe(dist, src, cacheDir) {
     .digest('hex')
     .slice(0, 12);
   // URL-safe: the copy's name is used in srcset as is.
-  const base = path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[^\w-]/g, '_');
+  const base = path
+    .split('/')
+    .pop()
+    .replace(/\.[^.]+$/, '')
+    .replace(/[^\w-]/g, '_');
   const copies = [];
   if (RASTER.test(path)) {
     for (const w of [...new Set(WIDTHS.map((t) => Math.min(t, width)))]) {
@@ -62,7 +66,13 @@ async function describe(dist, src, cacheDir) {
       const cached = join(cacheDir, name);
       if (!existsSync(cached)) {
         const image = encode.autoOrient ? sharp(input).rotate() : sharp(input);
-        writeFileSync(cached, await image.resize({ ...encode.resize, width: w }).webp(encode.webp).toBuffer());
+        writeFileSync(
+          cached,
+          await image
+            .resize({ ...encode.resize, width: w })
+            .webp(encode.webp)
+            .toBuffer(),
+        );
       }
       writeFileSync(join(dist, OUT_DIR, name), readFileSync(cached));
       copies.push({ url: `/${OUT_DIR}/${name}`, w });

@@ -1,0 +1,15 @@
+# Prettier formats the site's code only. Posts, their assets, the Hugo site
+# and recorded data stay as written (files in .gitignore are skipped too).
+*.md
+/content/
+/static/
+/themes/
+/layouts/
+/archetypes/
+/tcardgen.yaml
+/docs/
+/test/fixtures/
+/src/data/
+/package-lock.json
+# The live Hugo deploy; it is left alone until the switch-over.
+/.github/workflows/gh-pages.yml

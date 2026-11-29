@@ -24,7 +24,7 @@ export function terms(posts: Post[], key: TaxonomyKey): Term[] {
   for (const post of posts) {
     for (const name of post.data[key]) {
       const slug = urlize(name);
-      const term = map.get(slug) ?? { slug, name, posts: [] };
+      const term: Term = map.get(slug) ?? { slug, name, posts: [] };
       if (!term.posts.includes(post)) term.posts.push(post);
       map.set(slug, term);
     }

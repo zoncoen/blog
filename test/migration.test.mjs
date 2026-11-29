@@ -66,7 +66,10 @@ test('Octopress URLs from aliases redirect to the post', () => {
 test('every feed keeps the channel and item titles readers show', () => {
   const legacy = JSON.parse(readFileSync('test/fixtures/legacy-feed-titles.json', 'utf8'));
   const actual = Object.fromEntries(
-    Object.keys(legacy).map((url) => [url, [...readFileSync(distFile(url), 'utf8').matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1])]),
+    Object.keys(legacy).map((url) => [
+      url,
+      [...readFileSync(distFile(url), 'utf8').matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1]),
+    ]),
   );
   assert.deepEqual(actual, legacy);
 });
@@ -76,8 +79,17 @@ test('every legacy static file is published at the same path', () => {
   // Not carried over: the Pickles theme's own assets, which only the old
   // layout loaded, and .nojekyll, which the Pages deploy action adds. Every
   // static/ file that was on the live site must be published.
-  assert.deepEqual(missing, ['/.nojekyll', '/css/style.css', '/fonts/OpenSans-Regular.ttf', '/images/default.jpg', '/js/bundle.js']);
-  assert.deepEqual(missing.filter((p) => existsSync(join('static', p))), []);
+  assert.deepEqual(missing, [
+    '/.nojekyll',
+    '/css/style.css',
+    '/fonts/OpenSans-Regular.ttf',
+    '/images/default.jpg',
+    '/js/bundle.js',
+  ]);
+  assert.deepEqual(
+    missing.filter((p) => existsSync(join('static', p))),
+    [],
+  );
 });
 
 // Myers-free LCS over lines; posts are a few hundred lines at most.
@@ -165,16 +177,31 @@ test('every page but 404 has a canonical URL to itself, and every og:image exist
       if (canonical || !html.includes('<meta name="robots" content="noindex">')) problems.push(`${url}: indexable`);
     } else if (canonical !== `${SITE}${url}`) problems.push(`${url}: canonical ${canonical}`);
     const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] ?? '';
-    if (!image.startsWith(`${SITE}/`) || !existsSync(join(DIST, image.slice(SITE.length)))) problems.push(`${url}: og:image ${image}`);
+    if (!image.startsWith(`${SITE}/`) || !existsSync(join(DIST, image.slice(SITE.length))))
+      problems.push(`${url}: og:image ${image}`);
   }
   assert.deepEqual(problems, []);
+});
+
+// A post without its own card would share the default one; `make ogp` makes it.
+test('every post page uses its own OGP image', () => {
+  const missing = readPosts().filter((post) => {
+    const html = readFileSync(distFile(post.path), 'utf8');
+    return !html.includes(`<meta property="og:image" content="${SITE}/ogp/${post.slug}.png">`);
+  });
+  assert.deepEqual(
+    missing.map((p) => p.slug),
+    [],
+  );
 });
 
 describe('links and images inside posts resolve', () => {
   for (const post of readPosts()) {
     test(post.slug, () => {
       const html = astroPostBody(readFileSync(distFile(post.path), 'utf8'));
-      const srcset = [...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((c) => c.trim().split(/\s+/)[0]));
+      const srcset = [...html.matchAll(/\bsrcset="([^"]+)"/g)].flatMap((m) =>
+        m[1].split(',').map((c) => c.trim().split(/\s+/)[0]),
+      );
       const refs = [...[...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]), ...srcset]
         .map((u) => u.replace(/&amp;/g, '&'))
         .map((u) => (u.startsWith(SITE) ? u.slice(SITE.length) || '/' : u))

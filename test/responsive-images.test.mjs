@@ -15,8 +15,18 @@ test('only root-relative images without an author-given size are sized', () => {
 test('a sized tag keeps its attributes and lists the copies', () => {
   const tag = '<img src="/images/a.png" alt="A" loading="lazy">';
   assert.equal(
-    sizeTag(tag, { width: 927, height: 535, copies: [{ url: '/_img/a-1-700.webp', w: 700 }, { url: '/_img/a-1-927.webp', w: 927 }] }),
+    sizeTag(tag, {
+      width: 927,
+      height: 535,
+      copies: [
+        { url: '/_img/a-1-700.webp', w: 700 },
+        { url: '/_img/a-1-927.webp', w: 927 },
+      ],
+    }),
     `<img width="927" height="535" srcset="/_img/a-1-700.webp 700w, /_img/a-1-927.webp 927w" sizes="${SIZES}" src="/images/a.png" alt="A" loading="lazy">`,
   );
-  assert.equal(sizeTag('<img src="/a.gif">', { width: 3, height: 2, copies: [] }), '<img width="3" height="2" src="/a.gif">');
+  assert.equal(
+    sizeTag('<img src="/a.gif">', { width: 3, height: 2, copies: [] }),
+    '<img width="3" height="2" src="/a.gif">',
+  );
 });

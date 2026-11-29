@@ -23,7 +23,10 @@ export const GET: APIRoute = async () => {
     `<?xml version="1.0" encoding="utf-8" standalone="yes"?>` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
     urls
-      .map((u) => `<url><loc>${new URL(u.loc, SITE.url).href}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`)
+      .map(
+        (u) =>
+          `<url><loc>${new URL(u.loc, SITE.url).href}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`,
+      )
       .join('') +
     `</urlset>`;
   return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
