@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import { existsSync } from 'node:fs';
 import { urlize } from '../../../../../scripts/legacy/hugo-source.mjs';
 import Base from '../../../../layouts/Base.astro';
-import { getPosts, localDate, type Post } from '../../../../lib/posts.ts';
+import { excerpt, getPosts, localDate, type Post } from '../../../../lib/posts.ts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -26,10 +26,10 @@ const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
 const ogp = `/ogp/${post.id}.png`;
 const image = existsSync(`static${ogp}`) ? ogp : undefined;
-const description = post.data.summaryHtml?.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+const description = excerpt(post, 200) || undefined;
 ---
 
-<Base title={post.data.title} description={description} image={image} type="article">
+<Base title={post.data.title} description={description} image={image} type="article" published={post.data.date}>
   <article class="post">
     <header class="post-header">
       <h1>{post.data.title}</h1>

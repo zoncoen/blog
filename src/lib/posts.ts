@@ -1,6 +1,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { urlize } from '../../scripts/legacy/hugo-source.mjs';
 import { SITE } from './site.ts';
+import { htmlToText, truncate } from './text.ts';
 
 export type Post = CollectionEntry<'posts'>;
 export type TaxonomyKey = 'tags' | 'categories';
@@ -50,6 +51,17 @@ export function paginate<T>(items: T[], base: string): Page<T>[] {
     base,
   }));
 }
+
+/** The part before <!--more-->, or the first paragraph of a post without one. */
+export function summaryHtml(post: Post): string {
+  return post.data.summaryHtml ?? post.rendered?.html.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
+}
+
+/**
+ * The summary as plain text for list pages and meta descriptions, cut at
+ * `max` characters. Returns unescaped text: render it as text, never as HTML.
+ */
+export const excerpt = (post: Post, max = 160): string => truncate(htmlToText(summaryHtml(post)), max);
 
 /** "2022-01-26T17:55:20+09:00" -> "2022-01-26", the date as written. */
 export const localDate = (date: string) => date.slice(0, 10);

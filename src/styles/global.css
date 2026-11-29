@@ -177,6 +177,19 @@ main {
   margin: 0;
 }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--color-muted);
+}
+
 /* ------------------------------------------------------------ lists */
 
 .page-title {
@@ -218,6 +231,63 @@ main {
 }
 
 .post-list h2 a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.post-excerpt {
+  display: -webkit-box;
+  margin: 0.35rem 0 0;
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.archive-year + .archive-year {
+  margin-top: 2.5rem;
+}
+
+.archive-year h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.archive-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-list li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 0 1rem;
+  align-items: baseline;
+  padding-block: 0.4rem;
+}
+
+.archive-list time {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-list a {
+  color: var(--color-text);
+  line-height: 1.6;
+  text-decoration: none;
+  word-break: auto-phrase;
+}
+
+.archive-list a:hover {
   color: var(--color-accent);
   text-decoration: underline;
 }

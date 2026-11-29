@@ -1,4 +1,4 @@
-import type { Post } from './posts.ts';
+import { type Post, summaryHtml } from './posts.ts';
 import { SITE } from './site.ts';
 
 const xml = (s: string) =>
@@ -15,9 +15,6 @@ export function rfc822(date: string): string {
 }
 
 /** The part before <!--more-->, or the first paragraph when a post has none. */
-export function summaryHtml(post: Post): string {
-  return post.data.summaryHtml ?? post.rendered?.html.match(/<p>[\s\S]*?<\/p>/)?.[0] ?? '';
-}
 
 export interface FeedItem {
   title: string;

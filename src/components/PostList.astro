@@ -1,5 +1,5 @@
 ---
-import { localDate, type Page, pageUrl, type Post } from '../lib/posts.ts';
+import { excerpt, localDate, type Page, pageUrl, type Post } from '../lib/posts.ts';
 
 interface Props {
   page: Page<Post>;
@@ -17,6 +17,7 @@ const { page } = Astro.props;
           <h2>
             <a href={post.data.permalink}>{post.data.title}</a>
           </h2>
+          <p class="post-excerpt">{excerpt(post)}</p>
         </article>
       </li>
     ))
