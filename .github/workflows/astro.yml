@@ -1,5 +1,6 @@
-# Builds and tests the Astro rebuild. It never deploys: the live site is
-# still published by gh-pages.yml (Hugo) until the switch-over.
+# Checks the Astro site and, on a pull request, keeps the built site as an
+# artifact to preview. It never deploys: the live site is still published by
+# gh-pages.yml (Hugo) until the switch-over.
 name: astro
 
 on:
@@ -24,5 +25,23 @@ jobs:
 
       - run: npm ci
 
-      - name: Build and run migration tests
-        run: npm run check
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Run migration tests
+        run: npm test
+
+      - name: Keep the built site for preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
