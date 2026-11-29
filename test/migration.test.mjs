@@ -63,6 +63,14 @@ test('Octopress URLs from aliases redirect to the post', () => {
   assert.deepEqual(wrong, []);
 });
 
+test('every feed keeps the channel title readers show', () => {
+  const legacy = JSON.parse(readFileSync('test/fixtures/legacy-feed-titles.json', 'utf8'));
+  const actual = Object.fromEntries(
+    Object.keys(legacy).map((url) => [url, readFileSync(distFile(url), 'utf8').match(/<channel>\s*<title>([^<]*)<\/title>/)?.[1]]),
+  );
+  assert.deepEqual(actual, legacy);
+});
+
 test('every legacy static file is published at the same path', () => {
   const missing = listFile('test/fixtures/legacy-assets.txt').filter((p) => !existsSync(join(DIST, p)));
   // Not carried over: the Pickles theme's own assets, which only the old

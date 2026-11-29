@@ -14,9 +14,9 @@ export default defineConfig({
   redirects: legacyRedirects(readPosts(), { octopress: true }),
   integrations: [responsiveImages()],
   vite: {
-    // Vite inlines files under 4 KiB as data URIs, which put ~250 small font
-    // subsets into the render-blocking stylesheet (350 KiB). Fonts must stay
-    // separate files so a page downloads only the subsets it uses.
+    // Vite inlines files under 4 KiB as data URIs, which put 16 small font
+    // subsets (as woff2 and woff) into the render-blocking stylesheet. Fonts
+    // must stay separate files so a page downloads only the subsets it uses.
     build: { assetsInlineLimit: 0 },
   },
   markdown: {

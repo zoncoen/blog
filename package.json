@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=24.18.0"
   },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test test/",
-    "check": "astro build && node --test test/",
+    "test": "node --test 'test/*.test.mjs'",
+    "check": "astro build && node --test 'test/*.test.mjs'",
     "screenshot": "node scripts/screenshot.mjs",
     "legacy:inventory": "node scripts/legacy/inventory.mjs",
     "legacy:tweets": "node scripts/legacy/extract-tweets.mjs",

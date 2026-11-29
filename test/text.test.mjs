@@ -21,6 +21,12 @@ test('entities are decoded once', () => {
   assert.equal(htmlToText('&quot;a&quot; &amp;amp; &#x3042;&#12354; &lt;b&gt; &unknown;'), '"a" &amp; ああ <b> &unknown;');
 });
 
+test('the em dash of a quoted post decodes', async () => {
+  const { quotedPost } = await import('../src/lib/embeds.ts');
+  const html = quotedPost({ lang: null, html: 'hello', name: 'N', user: 'u', url: 'https://x.com/u/status/1', date: 'May 1, 2022' });
+  assert.equal(htmlToText(`<p>intro</p>${html}`), 'intro hello — N (@u) May 1, 2022');
+});
+
 test('truncate counts code points and marks the cut', () => {
   assert.equal(truncate('あいうえお', 5), 'あいうえお');
   assert.equal(truncate('あいうえお', 3), 'あいう…');

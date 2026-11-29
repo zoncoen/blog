@@ -4,8 +4,12 @@
 // only the original.
 //
 // The original file stays at its URL and remains the `src`: links to it,
-// the feeds, and browsers that ignore srcset keep working. Only dist/ is written;
-// static/ is never touched.
+// the feeds, and browsers that ignore srcset keep working. An <img> that
+// already has a width or height is left as the author wrote it.
+//
+// Writes dist/ and a cache of the copies in node_modules/.cache/; static/ is
+// never touched. A copy's name carries a hash of the source and the encode
+// settings, so changing them never reuses an old copy.
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -32,18 +36,20 @@ const attrOf = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
  * swaps width and height; the copies are rotated upright.
  */
 async function describe(dist, src, cacheDir) {
-  const file = join(dist, decodeURI(src));
+  const path = decodeURI(src);
+  const file = join(dist, path);
   const input = readFileSync(file);
   const meta = await sharp(input).metadata();
   const swap = (meta.orientation ?? 1) >= 5;
   const width = swap ? meta.height : meta.width;
   const height = swap ? meta.width : meta.height;
-  const hash = createHash('sha256').update(input).digest('hex').slice(0, 12);
-  const base = src.split('/').pop().replace(/\.[^.]+$/, '');
+  // PNGs here are screenshots with text, which needs a higher quality.
+  const quality = /\.png$/i.test(path) ? 90 : 80;
+  const hash = createHash('sha256').update(input).update(`webp q${quality}`).digest('hex').slice(0, 12);
+  // URL-safe: the copy's name is used in srcset as is.
+  const base = path.split('/').pop().replace(/\.[^.]+$/, '').replace(/[^\w-]/g, '_');
   const copies = [];
-  if (RASTER.test(src)) {
-    // PNGs here are screenshots with text, which needs a higher quality.
-    const quality = /\.png$/i.test(src) ? 90 : 80;
+  if (RASTER.test(path)) {
     for (const w of [...new Set(WIDTHS.map((t) => Math.min(t, width)))]) {
       const name = `${base}-${hash}-${w}.webp`;
       const cached = join(cacheDir, name);
@@ -55,6 +61,15 @@ async function describe(dist, src, cacheDir) {
     }
   }
   return { width, height, copies };
+}
+
+/** Whether the build sizes this <img>: a root-relative src and no size of the author's. */
+export const sizable = (tag) => /^\/(?!\/)/.test(attrOf(tag, 'src') ?? '') && !/\s(?:width|height)=/.test(tag);
+
+/** The <img> with its intrinsic size and, when there are copies, srcset and sizes. */
+export function sizeTag(tag, { width, height, copies }) {
+  const srcset = copies.length ? ` srcset="${copies.map((c) => `${c.url} ${c.w}w`).join(', ')}" sizes="${SIZES}"` : '';
+  return tag.replace(/^<img\b/, `<img width="${width}" height="${height}"${srcset}`);
 }
 
 export default function responsiveImages() {
@@ -71,18 +86,13 @@ export default function responsiveImages() {
         for (const page of walk(dist).filter((f) => f.endsWith('.html'))) {
           const html = readFileSync(page, 'utf8');
           const tags = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
-          const local = tags.filter((t) => /^\/(?!\/)/.test(attrOf(t, 'src') ?? '') && !/\swidth="/.test(t));
+          const local = tags.filter(sizable);
           if (local.length === 0) continue;
           let out = html;
           for (const tag of new Set(local)) {
             const src = attrOf(tag, 'src');
             if (!seen.has(src)) seen.set(src, describe(dist, src, cacheDir));
-            const { width, height, copies } = await seen.get(src);
-            const srcset = copies.length
-              ? ` srcset="${copies.map((c) => `${c.url} ${c.w}w`).join(', ')}" sizes="${SIZES}"`
-              : '';
-            const sized = tag.replace(/^<img\b/, `<img width="${width}" height="${height}"${srcset}`);
-            out = out.split(tag).join(sized);
+            out = out.split(tag).join(sizeTag(tag, await seen.get(src)));
           }
           writeFileSync(page, out);
           pages++;

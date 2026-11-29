@@ -19,9 +19,11 @@ import { extname, join, normalize } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright-core';
 
-// The plan's regression articles, pages that exercise the list, tag and 404
-// layouts, a code-heavy post (cli-toml-processor-with-goyacc) and a post whose
-// raw HTML Hugo dropped (isucon3-final).
+// Posts that each exercise one migration concern: first-post (TOML
+// frontmatter, an alias), chezmoi (mixed Japanese, English, code and lists),
+// rtx-3070-ti (relref, figure, images), migrate-to-hugo (escaped shortcodes),
+// cli-toml-processor-with-goyacc (long code), isucon3-final (raw HTML Hugo
+// dropped); plus the list, tag and 404 layouts.
 export const REPRESENTATIVE_PAGES = [
   '/',
   '/2022/01/26/chezmoi/',

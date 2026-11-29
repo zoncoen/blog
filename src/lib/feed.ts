@@ -14,8 +14,6 @@ export function rfc822(date: string): string {
   return `${weekday}, ${d} ${month} ${y} ${time} ${tz === 'Z' ? '+0000' : tz.replace(':', '')}`;
 }
 
-/** The part before <!--more-->, or the first paragraph when a post has none. */
-
 export interface FeedItem {
   title: string;
   link: string;
