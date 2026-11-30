@@ -1,11 +1,12 @@
 # Checks the Astro site on every pull request and push to main. On a pull
-# request it keeps the built site as an artifact to preview. Run by hand on
-# main (Actions → astro → Run workflow), it also deploys the site to GitHub
-# Pages once main is an allowed deployment branch of the protected
-# github-pages environment, and that deploy goes live whatever the Pages
-# source is: the environment's rules take precedence over the source branch
-# (actions/deploy-pages, Security Considerations). Run it only to put the
-# Astro site live.
+# request it keeps the built site as an artifact to preview. On main, a push
+# or a run by hand (Actions → astro → Run workflow) also deploys the site to
+# GitHub Pages once every check passes. The deploy needs main to be an
+# allowed deployment branch of the protected github-pages environment, and
+# it goes live whatever the Pages source is: the environment's rules take
+# precedence over the source branch (actions/deploy-pages, Security
+# Considerations). A rollback to the Hugo site removes main from it. A
+# deploy goes ahead only while its commit is the head of main.
 name: astro
 
 on:
@@ -17,6 +18,13 @@ on:
 
 permissions:
   contents: read
+
+# Runs on the same ref wait for the one in progress instead of running side
+# by side, so the checks of two pushes to main do not race to deploy. A
+# newer run replaces one that is still waiting.
+concurrency:
+  group: astro-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -58,7 +66,7 @@ jobs:
       # Hidden files too: static/ has one (images/.DS_Store) that the Hugo
       # site serves, and every file under static/ keeps its URL.
       - name: Keep the built site for deployment
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist/
@@ -66,9 +74,10 @@ jobs:
 
   deploy:
     needs: check
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -79,5 +88,18 @@ jobs:
       group: pages
       cancel-in-progress: false
     steps:
+      # A re-run keeps the commit of its first run, and runs can still end
+      # out of order, so a run for an older commit stops here instead of
+      # replacing a newer site.
+      - name: Check that the commit is still the head of main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::main is at $head, not $GITHUB_SHA. Run astro by hand on main to deploy it."
+            exit 1
+          fi
+
       - id: deployment
         uses: actions/deploy-pages@v5

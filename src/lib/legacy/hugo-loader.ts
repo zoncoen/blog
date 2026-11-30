@@ -1,8 +1,9 @@
 // Content loader for the Hugo-era posts in content/posts.
 //
-// content/posts stays the single source while Hugo still deploys the site:
-// the loader reads TOML and YAML frontmatter, rewrites Hugo-only syntax in
-// memory (./transform.ts) and renders with Astro's Markdown pipeline.
+// content/posts stays the single source while gh-pages.yml still builds the
+// Hugo site to roll back to: the loader reads TOML and YAML frontmatter,
+// rewrites Hugo-only syntax in memory (./transform.ts) and renders with
+// Astro's Markdown pipeline.
 
 import { pathToFileURL } from 'node:url';
 import type { Loader } from 'astro/loaders';

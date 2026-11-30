@@ -20,15 +20,14 @@ keep and must not do.
 
 ## Two builds of one source
 
-The Hugo site (`config.toml`, `layouts/`, `themes/`) is built by
-`.github/workflows/gh-pages.yml` on every push to `main` into the
-`gh-pages` branch. The Astro site (`src/`, `astro.config.mjs`) builds the
-same `content/posts/` and `static/`; `.github/workflows/astro.yml` checks
-it, and a run started by hand on `main` deploys it to the live site,
-whatever the GitHub Pages source is, once `main` is an allowed
-deployment branch of the `github-pages` environment (README,
-Deployment). While `gh-pages.yml` exists, a change to a post or to `static/` must
-keep both builds working.
+The live site is the Astro site (`src/`, `astro.config.mjs`).
+`.github/workflows/astro.yml` checks every pull request, and on `main`
+it deploys after every check passes, on each push and on a run by hand
+(README, Deployment). The Hugo site (`config.toml`, `layouts/`,
+`themes/`) builds the same `content/posts/` and `static/`:
+`.github/workflows/gh-pages.yml` builds it on every push to `main` into
+the `gh-pages` branch, to roll back to. While `gh-pages.yml` exists, a
+change to a post or to `static/` must keep both builds working.
 
 ## Rules
 
@@ -40,17 +39,17 @@ keep both builds working.
   offset, and the aliases are live redirects.
 - Do not move or rename files under `static/`; they are served at the
   same paths.
-- Do not deploy. Do not push to `main`, run `astro.yml` by hand (that
-  deploys), or change GitHub Pages, DNS or repository settings. Work on
-  a branch and open a pull request; the owner merges.
+- Do not deploy. Do not push to `main` or run `astro.yml` by hand
+  (both deploy), and do not change GitHub Pages, DNS or repository
+  settings. Work on a branch and open a pull request; the owner merges.
 - Do not add React, Tailwind, a UI component library, a CMS or a
   client-side script to the pages. A new dependency needs a clear benefit
   for reading or maintenance; pin its exact version.
 - Do not update a test fixture to make a test pass. The fixtures in
-  `test/fixtures/` are snapshots of the live Hugo site. A change that
-  alters URLs or post text needs the owner's approval, and an intended
-  difference in post text is listed with its reason in
-  `test/fixtures/expected-text-diff.json`.
+  `test/fixtures/` are snapshots of the Hugo site, taken while it was
+  live. A change that alters URLs or post text needs the owner's
+  approval, and an intended difference in post text is listed with its
+  reason in `test/fixtures/expected-text-diff.json`.
 - Do not commit `docs/`. It holds the owner's working notes and plans.
 - Write commit messages and pull request text in English.
 
@@ -64,7 +63,7 @@ keep both builds working.
 | `src/data/` | Recorded data the build needs: tweet text and Amazon product titles. |
 | `src/integrations/responsive-images.mjs` | After the build, gives local images their size and JPEGs and PNGs WebP copies. |
 | `src/styles/` | All CSS: colors in `global.css`, font families in `fonts.css`, both as custom properties. |
-| `test/` | Unit tests, and migration tests that compare `dist/` with the live site. |
+| `test/` | Unit tests, and migration tests that compare `dist/` with snapshots of the Hugo site. |
 | `scripts/screenshot.mjs` | Full-page screenshots of representative pages, for visual review. |
 | `scripts/check-live.mjs` | Compares the live site with a deployed copy, after a deploy or a rollback. |
 
