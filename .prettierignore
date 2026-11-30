@@ -11,5 +11,5 @@
 /test/fixtures/
 /src/data/
 /package-lock.json
-# The live Hugo deploy; it is left alone until the switch-over.
+# The Hugo build kept for a rollback; it is left alone until it is removed.
 /.github/workflows/gh-pages.yml

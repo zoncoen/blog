@@ -2,10 +2,10 @@
 
 The source of the blog Degorgement, <https://blog.zoncoen.net/>.
 
-Posts are Markdown files in `content/posts/`. The site is being rebuilt
-with [Astro](https://astro.build/) (`src/`). Until the switch-over, the
-live site is still built by Hugo and published from the `gh-pages`
-branch; see [Deployment](#deployment).
+Posts are Markdown files in `content/posts/`. The site is built with
+[Astro](https://astro.build/) (`src/`) and published on every push to
+`main`. The Hugo site it replaced is still built into the `gh-pages`
+branch, to roll back to; see [Deployment](#deployment).
 
 ## Requirements
 
@@ -32,9 +32,10 @@ npm run check:live -- <dir>                     # compare the live site with a d
 
 ## Writing a post
 
-Until the switch-over, posts reach readers through the Hugo build, while
-`npm run dev` and the pull request preview show the Astro build. The
-steps below say where the two differ.
+Posts reach readers through the Astro build, which `npm run dev` and
+the pull request preview show. While `gh-pages.yml` keeps a Hugo build
+to roll back to, a post must build with Hugo too. The steps below say
+where the two differ.
 
 1. Create `content/posts/<slug>.md`. The file name becomes the last part
    of the URL, and the date the rest: a post `chezmoi.md` dated
@@ -57,7 +58,7 @@ steps below say where the two differ.
    or `false` only, and keys are plain names (no YAML tags, aliases or
    merge keys); anything else, or a `published` key, stops the Astro
    build and names the file. Both builds leave a draft out, `npm run dev` included;
-   remove the `draft` line to see the post and to publish it. The live Hugo build
+   remove the `draft` line to see the post and to publish it. The Hugo build
    also holds back a post dated in the future until a build after that
    date. The Astro build publishes it at once.
 
@@ -85,8 +86,8 @@ as follows:
 - YouTube: `{{< youtube VIDEO_ID >}}`
 - Speaker Deck: the embed code Speaker Deck gives, an `<iframe>` or the
   older `<script async class="speakerdeck-embed" ...>`. Like any raw HTML in
-  a post, it shows only in the Astro build: the live Hugo build drops raw
-  HTML, so the deck appears after the switch-over.
+  a post, it shows only in the Astro build: the Hugo build drops raw
+  HTML, so a rollback to it hides the deck.
 - A post on X: quote it as a blockquote with a link. The
   `{{< tweet >}}` shortcode works only for the posts recorded in
   `src/data/legacy-tweets.json`, and the build fails for any other.
@@ -105,22 +106,25 @@ summary page, unpack it into `dist/`, and run `npm run preview`.
 GitHub Pages serves `blog.zoncoen.net` from the source set in Settings →
 Pages → Build and deployment → Source:
 
+- **GitHub Actions** serves the Astro site; this is the source in use.
+  `.github/workflows/astro.yml` runs every check on each push to `main`,
+  builds the site and deploys it with `actions/deploy-pages`. A run
+  deploys only while its commit is the head of `main`; otherwise its
+  deploy job fails, so re-running an old run never puts an older commit
+  live. To deploy again without a new commit, run it by hand on `main`
+  (Actions → astro → Run workflow).
 - **Deploy from a branch** (`gh-pages`, `/ (root)`) serves the Hugo site.
   `.github/workflows/gh-pages.yml` builds it on every push to `main` and
-  commits it to the `gh-pages` branch. This is the source until the
-  switch-over, and the one to roll back to after it.
-- **GitHub Actions** serves the Astro site. Run
-  `.github/workflows/astro.yml` by hand on `main` (Actions → astro → Run
-  workflow): it runs every check, builds the site and deploys it with
-  `actions/deploy-pages`. A push to `main` does not deploy it.
+  commits it to the `gh-pages` branch. This is the source to roll back
+  to.
 
-A run by hand deploys only when `main` is an allowed deployment branch
+`astro.yml` deploys only while `main` is an allowed deployment branch
 of the `github-pages` environment (Settings → Environments →
-`github-pages` → Deployment branches). Once it is, the run puts the
+`github-pages` → Deployment branches). While it is, a deploy puts the
 Astro site live whatever the Pages source is, because the rules of a
 protected environment take precedence over the source branch
 ([deploy-pages, Security Considerations](https://github.com/actions/deploy-pages#security-considerations)).
-Run it only to put the Astro site live.
+A rollback therefore removes `main` from that list too.
 
 `gh-pages.yml` keeps running on every push to `main` whatever the Pages
 source is, so the `gh-pages` branch keeps a Hugo build of the latest
@@ -157,9 +161,13 @@ the previous version; check again after 10 minutes before acting on it.
    `gh-pages` and folder `/ (root)`. Check that the custom domain is
    still `blog.zoncoen.net` and Enforce HTTPS is still on.
 2. In Settings → Environments → `github-pages` → Deployment branches,
-   remove `main`. Otherwise a run of `astro.yml` by hand would put the
-   Astro site live again.
-3. Check the live site against the `gh-pages` branch, as above.
+   remove `main`. Otherwise the next push to `main`, or a run of
+   `astro.yml` by hand, would put the Astro site live again. From then
+   on the deploy job of every `astro.yml` run on `main` fails, until
+   `main` is added back.
+3. Once no `astro.yml` run is in progress (one that was already
+   deploying still puts the Astro site live), check the live site
+   against the `gh-pages` branch, as above.
 
 ## For coding agents
 

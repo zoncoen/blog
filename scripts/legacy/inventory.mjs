@@ -3,7 +3,7 @@
 // Usage:
 //   node scripts/legacy/inventory.mjs --live <dir> [--raw <dir>]
 //
-//   --live  the deployed site, e.g. `git archive origin/gh-pages | tar -x -C <dir>`
+//   --live  the Hugo site as deployed, e.g. `git archive origin/gh-pages | tar -x -C <dir>`
 //   --raw   optional: an unminified Hugo build of the same commit
 //           (`hugo --destination <dir>`); minify strips the
 //           "raw HTML omitted" comments, so only this build shows where
