@@ -96,6 +96,8 @@ export function transformHugoBody(body: string, ctx: TransformContext): string {
     return speakerDeck(id, Number(attr(script, 'data-ratio') ?? 4 / 3));
   });
 
+  // The placeholders made at the top are delimited by NUL on purpose.
+  // eslint-disable-next-line no-control-regex
   return out.replace(/\u0000ESCAPED(\d+)\u0000/g, (_, i: string) => escaped[Number(i)]);
 }
 

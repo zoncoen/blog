@@ -114,6 +114,8 @@ try {
               x: 0,
               y: 0,
               width: opts.viewport.width,
+              // The callback runs in the page, where document exists.
+              // eslint-disable-next-line no-undef
               height: Math.min(maxHeight, await page.evaluate(() => document.documentElement.scrollHeight)),
             }
           : undefined;

@@ -23,7 +23,8 @@ npm run dev             # serve the site with live reload at http://localhost:43
 npm run build           # build the site into dist/
 npm run preview         # serve dist/ at http://localhost:4321/
 npm test                # run the tests against dist/ (build first)
-npm run check           # what CI runs: format check, type check, build, tests
+npm run check           # what CI runs: format check, lint, type check, build, tests
+npm run lint            # find likely bugs in the code with ESLint
 npm run format          # format the code with Prettier
 npm run screenshot -- --dir dist --out <dir>   # screenshots of representative pages
 npm run check:live -- <dir>                     # compare the live site with a deployed copy

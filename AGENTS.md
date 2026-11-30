@@ -71,8 +71,8 @@ keep both builds working.
 ## Checking a change
 
 Run `npm run check` before you say a change is done. It checks the
-formatting, type-checks, builds the site and runs the tests, which is
-what CI runs on a pull request. For a change to layout or CSS, also take
+formatting, lints the code, type-checks, builds the site and runs the
+tests, which is what CI runs on a pull request. For a change to layout or CSS, also take
 screenshots of the representative pages on desktop and mobile, light
 and dark, and look at them:
 
