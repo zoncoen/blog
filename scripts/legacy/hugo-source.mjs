@@ -140,7 +140,7 @@ export function readPosts(dir = POSTS_DIR) {
         const fm = splitFrontmatter(text);
         return { file, text, fm, draft: isDraft(fm.data) };
       } catch (e) {
-        throw new Error(`${join(dir, file)}: ${e.message}`);
+        throw new Error(`${join(dir, file)}: ${e.message}`, { cause: e });
       }
     })
     .filter(({ draft }) => !draft)
