@@ -2,7 +2,7 @@ export const SITE = {
   title: 'Degorgement',
   url: 'https://blog.zoncoen.net',
   language: 'ja-JP',
-  author: 'Kenta Mori',
+  author: 'zoncoen',
   bio: 'Software engineer at newmo, Inc.',
   twitter: 'zoncoen',
   github: 'zoncoen',
