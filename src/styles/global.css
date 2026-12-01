@@ -180,14 +180,29 @@ main {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0.75rem 0 0;
+  gap: 0.25rem;
+  /* The padding of each link widens what a finger can tap; the negative
+     margin keeps the first icon in line with the text above. */
+  margin: 0.25rem 0 0 -0.6875rem;
   padding: 0;
   list-style: none;
 }
 
 .footer-links a {
+  display: block;
+  padding: 0.6875rem;
   color: var(--color-muted);
+}
+
+.footer-links a:hover {
+  color: var(--color-text);
+}
+
+.footer-links svg {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
 }
 
 /* ------------------------------------------------------------ lists */
