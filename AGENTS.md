@@ -59,6 +59,7 @@ change to a post or to `static/` must keep both builds working.
 | --- | --- |
 | `scripts/legacy/hugo-source.mjs` | Reads `content/posts/`: frontmatter, drafts, permalinks, alias redirects. A change here changes URLs. |
 | `src/lib/legacy/transform.ts` | Rewrites Hugo shortcodes and Octopress links into Markdown and HTML, in memory. |
+| `src/lib/ogp.ts` | Draws each post's OGP card at build time (Satori), served at `/og/<slug>.png`; the fonts are in `src/assets/ogp/`. |
 | `src/lib/embeds.ts` | Markup for embedded content (YouTube, Speaker Deck, quoted posts on X, Amazon product cards). |
 | `src/data/` | Recorded data the build needs: tweet text and Amazon product titles. |
 | `src/integrations/responsive-images.mjs` | After the build, gives local images their size and JPEGs and PNGs WebP copies. |
