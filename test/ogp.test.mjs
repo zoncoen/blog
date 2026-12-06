@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import sharp from 'sharp';
-import { fitTitle, HEIGHT, measure, pieces, renderCard, WIDTH } from '../src/lib/ogp.ts';
+import { fitTitle, HEIGHT, layout, measure, pieces, renderCard, TITLE, WIDTH } from '../src/lib/ogp.ts';
 
 test('a title breaks between Japanese phrases and at spaces before Latin words', () => {
   assert.deepEqual(pieces('Plannotator Inbox と Tailscale で、エージェントの確認待ちに iPhone から答える'), [
@@ -52,6 +52,45 @@ test('no piece sticks out of the title box at the chosen size', async () => {
     const { size, parts } = await fitTitle(title);
     assert.equal((await measure(parts, size)).overflow, false, title);
   }
+});
+
+test('letters past the title box overflow, trailing whitespace past it does not', async () => {
+  const size = TITLE.sizes.min;
+  const at = async (part) => layout([part], size);
+  // The shortest run of "i" wider than the box sticks out by less than one "i".
+  let lo = 1;
+  let hi = 400;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if ((await at('i'.repeat(mid))).rights[0] > TITLE.maxWidth) hi = mid;
+    else lo = mid + 1;
+  }
+  const wide = 'i'.repeat(lo);
+  const fits = 'i'.repeat(lo - 1);
+  const ideographicSpace = String.fromCharCode(0x3000);
+  for (const space of ['', ' ', ideographicSpace]) {
+    assert.equal(
+      (await at(wide + space)).rights[0],
+      (await at(wide)).rights[0],
+      `letters end where they end (${JSON.stringify(space)})`,
+    );
+    assert.equal(
+      (await measure([wide + space], size)).overflow,
+      true,
+      `letters past the edge (${JSON.stringify(space)})`,
+    );
+  }
+  for (const space of [' ', '  ', ideographicSpace]) {
+    assert.equal(
+      (await measure([fits + space], size)).overflow,
+      false,
+      `whitespace past the edge (${JSON.stringify(space)})`,
+    );
+  }
+  assert.ok(
+    (await at(fits + ideographicSpace)).ends[0] > TITLE.maxWidth,
+    'the ideographic space reaches past the edge',
+  );
 });
 
 test('a short title takes the largest size', async () => {

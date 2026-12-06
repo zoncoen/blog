@@ -1,6 +1,6 @@
 // The OGP card (1200×630 PNG) of a post or of the site, drawn by Satori at
-// build time. Colors are the light palette of src/styles/global.css; the
-// layout and the bubbles follow the design chosen for the redesign.
+// build time. The panel, text, muted and accent colors are the light palette
+// of src/styles/global.css; the frame is a light grey picked for the card.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadDefaultJapaneseParser } from 'budoux';
@@ -41,7 +41,7 @@ const FONTS = [
   },
 ];
 
-const TITLE = {
+export const TITLE = {
   maxWidth: 820,
   lineHeight: 1.36,
   sizes: { max: 76, min: 48, step: 2 },
@@ -76,10 +76,10 @@ const SPLIT_HYPHENS = /(?<=\s)(?=[A-Za-z0-9])|(?<=-)/;
 
 /**
  * Splits a title into the pieces a line may break between: BudouX phrases,
- * then at a space between words inside a phrase ("Alfred Workflow をつくった"
- * is one phrase). With `hyphens`, also after each hyphen, for a word too wide
- * for a line ("fluent-plugin-werkzeug-profiler"). A space stays at the end of
- * the piece before it, so no line starts with a space.
+ * then at a space followed by a Latin letter or a digit inside a phrase
+ * ("Alfred Workflow を" is one phrase). With `hyphens`, also after every
+ * hyphen in the title. A space stays at the end of the piece before it, so no
+ * line but the first starts with a space.
  */
 export function pieces(title: string, { hyphens = false } = {}): string[] {
   const out: string[] = [];
@@ -94,7 +94,18 @@ export function pieces(title: string, { hyphens = false } = {}): string[] {
   return out;
 }
 
-// Each piece is a flex item that never wraps inside, so lines break only between pieces.
+// Each piece is a flex item that never wraps inside, so lines break only between
+// pieces. Its trailing whitespace is a span of its own, so layout() can tell where
+// the letters end.
+const pieceElement = (part: string, i: number): Element => {
+  const [, text, space] = /^(.*?)(\s*)$/s.exec(part) ?? [part, part, ''];
+  const children = [
+    ...(text ? [{ ...el('span', { whiteSpace: 'pre' }, text), key: `text-${i}` }] : []),
+    ...(space ? [el('span', { whiteSpace: 'pre' }, space)] : []),
+  ];
+  return { ...el('div', { display: 'flex', flexShrink: 0 }, children), key: `piece-${i}` };
+};
+
 const titleElement = (parts: string[], size: number): Element => ({
   ...el(
     'div',
@@ -107,15 +118,24 @@ const titleElement = (parts: string[], size: number): Element => ({
       lineHeight: TITLE.lineHeight,
       color: COLOR.text,
     },
-    parts.map((p, i) => ({ ...el('span', { whiteSpace: 'pre', flexShrink: 0 }, p), key: `piece-${i}` })),
+    parts.map(pieceElement),
   ),
   key: 'title',
 });
 
-/** How many lines the pieces take at a size, and whether a piece sticks out of the title box. */
-export async function measure(parts: string[], size: number): Promise<{ lines: number; overflow: boolean }> {
+/**
+ * The height of the title box at a size, and for each piece the right edge of
+ * its letters (`rights`, 0 for a piece of whitespace only) and of the piece
+ * with its trailing whitespace (`ends`), in px from the left of the box.
+ */
+export async function layout(
+  parts: string[],
+  size: number,
+): Promise<{ height: number; rights: number[]; ends: number[] }> {
   let height = 0;
-  let right = 0;
+  const rights: number[] = parts.map(() => 0);
+  const ends: number[] = parts.map(() => 0);
+  const index = (key: unknown, prefix: string) => Number(String(key).slice(prefix.length));
   await satori(
     el('div', { display: 'flex', width: 2 * TITLE.maxWidth }, titleElement(parts, size)) as unknown as SatoriInput,
     {
@@ -124,12 +144,20 @@ export async function measure(parts: string[], size: number): Promise<{ lines: n
       fonts: FONTS,
       onNodeDetected: (node) => {
         if (node.key === 'title') height = node.height;
-        else if (String(node.key).startsWith('piece-')) right = Math.max(right, node.left + node.width);
+        else if (String(node.key).startsWith('text-')) rights[index(node.key, 'text-')] = node.left + node.width;
+        else if (String(node.key).startsWith('piece-')) ends[index(node.key, 'piece-')] = node.left + node.width;
       },
     },
   );
-  // A trailing space may hang past the edge, as it does in a browser.
-  return { lines: Math.round(height / (size * TITLE.lineHeight)), overflow: right > TITLE.maxWidth + size * 0.4 };
+  return { height, rights, ends };
+}
+
+/** How many lines the pieces take at a size, and whether any letters stick out of the title box. */
+export async function measure(parts: string[], size: number): Promise<{ lines: number; overflow: boolean }> {
+  const { height, rights } = await layout(parts, size);
+  // Trailing whitespace may hang past the edge, as it does in a browser.
+  const overflow = rights.some((right) => right > TITLE.maxWidth);
+  return { lines: Math.round(height / (size * TITLE.lineHeight)), overflow };
 }
 
 export interface Fit {
@@ -141,8 +169,8 @@ export interface Fit {
 /**
  * The largest title size, from 76px down to 48px, at which the title fits in
  * three lines with no piece sticking out. A title too long for that keeps
- * 48px and takes more lines; a word too wide even at 48px breaks after its
- * hyphens.
+ * 48px and takes more lines. When a piece is too wide even at 48px, the title
+ * may also break after every hyphen.
  */
 export async function fitTitle(title: string): Promise<Fit> {
   const { max, min, step } = TITLE.sizes;
