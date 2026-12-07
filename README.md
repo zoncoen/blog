@@ -10,7 +10,7 @@ branch, to roll back to; see [Deployment](#deployment).
 ## Requirements
 
 - Node.js 24.18 or later
-- For the OGP card of a new post: Go, to install
+- For the Hugo site's OGP card of a new post: Go, to install
   [tcardgen](https://github.com/zoncoen/tcardgen) (`make tools`)
 - To build the Hugo site locally: Hugo 0.151.0 and the theme submodule
   (`git submodule update --init`)
@@ -72,11 +72,13 @@ where the two differ.
    and PNG WebP copies that browsers choose by screen width; the
    original stays at its URL.
 
-4. Generate the OGP card: stage the post with `git add`, then run
-   `make ogp` before you commit. It writes `static/ogp/<slug>.png` for
-   every post that differs from the last commit, staged or not; a new
-   file that is not staged is skipped. The tests fail for a published
-   post without its card, and Hugo's `make lint` for any post.
+4. The Astro build draws the post's OGP card at `/og/<slug>.png`
+   (`src/lib/ogp.ts`). The Hugo site still uses the older card at
+   `static/ogp/<slug>.png`, and Hugo's `make lint` fails for a post
+   without one: stage the post with `git add`, then run `make ogp`
+   before you commit. It writes the card for every post that differs
+   from the last commit, staged or not; a new file that is not staged
+   is skipped.
 
 5. Run `npm run check`, then look at the post with `npm run dev`.
 

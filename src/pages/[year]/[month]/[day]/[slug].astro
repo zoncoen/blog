@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { existsSync } from 'node:fs';
 import { urlize } from '../../../../../scripts/legacy/hugo-source.mjs';
 import Base from '../../../../layouts/Base.astro';
 import { excerpt, getPosts, localDate, type Post } from '../../../../lib/posts.ts';
@@ -24,8 +23,7 @@ interface Props {
 
 const { post, newer, older } = Astro.props;
 const { Content } = await render(post);
-const ogp = `/ogp/${post.id}.png`;
-const image = existsSync(`static${ogp}`) ? ogp : undefined;
+const image = `/og/${post.id}.png`;
 const description = excerpt(post, 200) || undefined;
 ---
 
